@@ -72,7 +72,7 @@ If you are regularly using a repository from a project where you are sharing res
 
 !!! important "Portal Management"
 
-    There will be new functionality soon added to the EIDF Portal to allow for project users to create read only robot accounts and for PI/Managers to create read/write robot accounts for use in CI/CD pipelines for image building.
+    There will be new functionality soon added to the EIDF Portal to allow for project users to create read only robot accounts and for Project Leaders/Managers to create read/write robot accounts for use in CI/CD pipelines for image building.
 
 This is then treated like a normal user secret when you have the robot credentials.
 

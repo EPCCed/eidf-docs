@@ -50,7 +50,7 @@ Please contact the helpdesk if your quota requirements have changed.
 ### Add a user account
 
 User accounts allow project members to log in to the VMs in a project.
-The Project PI and project managers manage user accounts for each member of the project.
+The Project Leader and project managers manage user accounts for each member of the project.
 Users usually use one account (username and password) to log in to all the VMs in the same project that they can access,
 however a user may have multiple accounts in a project, for example for different roles.
 
@@ -84,7 +84,7 @@ If a user only has one connection available in the VDI they will be automaticall
 
 ### Sudo permissions
 
-A project manager or PI may also grant sudo permissions to users on selected VMs.
+A project manager or Project Leader may also grant sudo permissions to users on selected VMs.
 Management of sudo permissions must be requested in the project application - if it was not requested or the request was denied the functionality described below is not available.
 
 1. Click 'Manage' next to an existing user account in the 'Project Accounts' table on the project page
@@ -172,7 +172,7 @@ Within the form above please select the category 'EIDF Project extension: durati
 
 ### Patching and updating
 
-It is the responsibility of project PIs to keep the VMs in their projects up to date as stated in the [policy](policies.md#patching-of-user-vms).
+It is the responsibility of Project Leaders to keep the VMs in their projects up to date as stated in the [policy](policies.md#patching-of-user-vms).
 
 #### Ubuntu
 
@@ -207,7 +207,7 @@ or use the reboot button in the EIDF Portal (requires project manager permission
 
 ### Required Member Permissions
 
-VMs and user accounts can only be managed by project members with **Cloud Admin** permissions. This includes the principal investigator (PI) of the project and all project managers (PM). Through SAFE the PI can designate project managers and the PI and PMs can grant a project member the **Cloud Admin** role:
+VMs and user accounts can only be managed by project members with **Cloud Admin** permissions. This includes the Project Leader of the project and all project managers (PM). Through SAFE the Project Leader can designate project managers and the Project Leader and PMs can grant a project member the **Cloud Admin** role:
 
 1. Click "Manage Project in SAFE" at the bottom of the project page (opens a new tab)
 1. On the project management page in SAFE, scroll down to "Manage Members"

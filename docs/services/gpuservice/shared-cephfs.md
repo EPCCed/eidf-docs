@@ -19,12 +19,12 @@ To access directories in the shared filesystem, a project will need to create st
 To mount CephFS in your project namespace:
 
 1. The project must have space allocated on CephFS.
-1. A mount key must exist. PI's should contact the EIDF helpdesk to have this created.
+1. A mount key must exist. Project Leaders should contact the EIDF helpdesk to have this created.
 
 !!! note
     It is useful to have the Shared Filesystem (CephFS) space mounted to at least one VM, for managing what directories are created and could be shared as static persistent volumes.
 
-If the pre-requisites are met, PIs and PMs will be able to see the **GPU Service PVC** button under **CephFS Mounts** in the project management page in the EIDF portal.
+If the pre-requisites are met, Project Leaders and PMs will be able to see the **GPU Service PVC** button under **CephFS Mounts** in the project management page in the EIDF portal.
 
    ![CephFSGPUServicePVCButton](../../images/gpuservice/cephfs-mounted.png){: class="border-img"}
    *GPU Service PVC button displayed in project management page*
@@ -36,7 +36,7 @@ To create a static persistent volume, click the **GPU Service PVC** button, the 
    ![CephFSGPUServicePVCFormBlank](../../images/gpuservice/pvc-blank-form.png){: class="border-img"}
    *GPU Service PVC blank form displayed in portal*
 
-The two parts that the PI or PM will need to complete are:
+The two parts that the Project Leader or PM will need to complete are:
 
 * Volume Root - this is how much of the shared directory is to be made visible to the GPU Service. If it is left blank, everything in the shared folder for the project will be visible. If there is a specific directory to be made visible, enter the path after shared/.
 * PVC Name - this is mandatory - this is how project users will be able to use the static persistent volume in their workloads.

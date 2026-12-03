@@ -37,7 +37,7 @@ For those familiar with Safe Haven Services (SHS), the following table includes 
 ### Creating a User Account
 
 User accounts allow project members to log in to the VMs in a project.
-The Project PI and Project Managers manage user accounts for each member of the project.
+The Project Leader and Project Managers manage user accounts for each member of the project.
 Users usually use one account (username and password) to log in to all the VMs in the same project that they can access,
 however a user may have multiple accounts in a project, for example for different roles.
 
@@ -55,7 +55,7 @@ The user can now set the password for their new account on the account details p
 
 ### Setting Groups and Permissions
 
-Management of VMs and user accounts in the portal can only be done by the PI or delegated Project Managers. Please see [Required Member Permissions](../virtualmachines/docs.md#required-member-permissions) for more information.
+Management of VMs and user accounts in the portal can only be done by the Project Leader or delegated Project Managers. Please see [Required Member Permissions](../virtualmachines/docs.md#required-member-permissions) for more information.
 
 When a user account is created in the portal it will be added to the default group `<project-name>`. If the user account requires Data Manager access they must also be added to the `<project-name>-datamanager` group in SAFE:
 
@@ -149,7 +149,7 @@ See [EIDF Virtual Machine Service Documentation](../virtualmachines/docs.md#soft
 
 ### Patching and Updating
 
-It is the responsibility of project PIs to keep the VMs in their projects up to date as stated in the [policy](policies.md#patching-of-user-vms).
+It is the responsibility of Project Leaders to keep the VMs in their projects up to date as stated in the [policy](policies.md#patching-of-user-vms).
 
 !!! important "Snap packages"
 

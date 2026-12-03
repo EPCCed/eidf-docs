@@ -19,16 +19,16 @@ If you set a file stored on CephFS to be world readable on your VM, it will also
 To mount CephFS on a VM:
 
 1. The project must have space allocated on CephFS.
-1. A mount key must be created exist. PI's should contact the EIDF helpdesk to have this created.
+1. A mount key must be created exist. Project Leaders should contact the EIDF helpdesk to have this created.
 
-If both pre-requisites are met, PIs and PMs will be able to see the **Mount** button under **CephFS Mounts** in the project management page in the EIDF portal.
+If both pre-requisites are met, Project Leaders and PMs will be able to see the **Mount** button under **CephFS Mounts** in the project management page in the EIDF portal.
 
    ![CephFSMountButton](../../images/virtualmachines/CephFSMountButton.png){: class="border-img"}
    *Mount button displayed in project management page*
 
 ## Mounting CephFS on a VM
 
-When CephFS is mounted on a VM, it can become the home directory for users logging into that VM. PIs and PMs can enable this mounting for individual VMs via the management page in the Portal.
+When CephFS is mounted on a VM, it can become the home directory for users logging into that VM. Project Leaders and PMs can enable this mounting for individual VMs via the management page in the Portal.
 
 !!! warning
     Mounting CephFS on a VM of a project where project users have superuser (`sudo`) permissions will allow these project users to see and manipulate files on the CephFS belonging to all other project users.

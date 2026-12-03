@@ -12,7 +12,7 @@ By the end of this guide, you will have:
 
 ## Prerequisites
 
-Configuration of a new CDW project is the exclusive responsibility of the Principal Investigator, or delegated Project Managers.
+Configuration of a new CDW project is the exclusive responsibility of the Project Leader, or delegated Project Managers.
 
 !!! Note
     This guide assumes that you have applied and have been granted access to use the EIDF CDW service via the [application process](https://edinburgh-international-data-facility.ed.ac.uk/access).

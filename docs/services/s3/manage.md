@@ -53,7 +53,7 @@ Refresh the project page to update the list of keys.
 ## Access key permissions
 
 You can control which project members are allowed to view an access key and secret in the EIDF Portal or the SAFE.
-Project managers and the PI have access to all S3 accounts and can view associated access keys and secrets in the project management view.
+Project managers and the Project Leader have access to all S3 accounts and can view associated access keys and secrets in the project management view.
 
 To grant view permissions for an access key to a project member:
 
