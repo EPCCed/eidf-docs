@@ -6,11 +6,40 @@
 
 If you are an existing user of EIDF or other EPCC systems then please submit your queries via our [EIDF Helpdesk](https://portal.eidf.ac.uk/queries/submit) otherwise send your query by email to [eidf@epcc.ed.ac.uk](mailto:eidf@epcc.ed.ac.uk).
 
-### How do I request more resources for my project? Can I extend my project?
+### What is my EIDF Budget?
 
-Submit a support request: In the [form](https://portal.eidf.ac.uk/queries/submit) select the project that your request relates to and select "EIDF Project extension: duration and quota" from the dropdown list of categories. Then enter the new quota or extension date in the description text box below and submit the request.
+When you [apply to use EIDF Services](../access/project.md#how-to-apply-to-use-eidf-services), you create a budget based on the cost of the services you plan to use.
 
-The EIDF approval team will consider the extension and you will be notified of the outcome.
+This is the maximum amount you can spend on EIDF in UK pounds during the project duration.
+
+You can add more services, storage or compute at any time.
+
+Your usage and remaining budget are recalculated every day.
+
+### What happens when my budget runs out?
+
+We aim to let you know when you are within 20% of your budget limit.
+
+When you have used all your budget, you will not be able to use any more compute, and access to EIDF may be suspended.
+
+### How do I request more resources?
+
+If you need access to additional storage or compute, contact us through the [EIDF Helpdesk](https://portal.eidf.ac.uk/queries/submit).
+
+### How do I add more budget to my project or extend the end date?
+
+To add more budget to your project or extend the end date, you must re-apply using the [EIDF Portal Application](https://portal.eidf.ac.uk/proposal/start).
+
+For details, see [How to apply to use EIDF Services](../access/project.md#how-to-apply-to-use-eidf-services).
+
+Please make sure you let us know in the application:
+
+- State that the request is to extend an existing project and include the existing project code.
+- Re-cost the budget for the extension or top-up.
+- Include a WorkTribe reference if you are a University of Edinburgh customer.
+- Include a purchase order if you are a customer outside the University of Edinburgh.
+
+
 
 ### New VMs and VDI connections
 
