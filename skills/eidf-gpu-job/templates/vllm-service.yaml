@@ -1,0 +1,20 @@
+###############################################################################
+# Stable in-cluster name for the vLLM pod from vllm-job.yaml.
+#   kubectl -n <NAMESPACE> port-forward svc/vllm-<SERVE_NAME> 8000:8000
+###############################################################################
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-<SERVE_NAME>
+  labels:
+    eidf/user: "<USERNAME>"
+spec:
+  type: ClusterIP
+  # Matches one serving Job only, so two models never share a Service.
+  selector:
+    app: vllm
+    vllm-instance: <SERVE_NAME>
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000

@@ -1,0 +1,104 @@
+###############################################################################
+# Interactive GPU pod for the EIDF GPU Service: stays up so you can exec in.
+#
+# The GPU is held for as long as the pod runs, busy or not. Prefer
+# job-batch.yaml when you know the command; use a MIG slice for debugging.
+#
+# Copy this file, replace every <PLACEHOLDER>, then:
+#   kubectl -n <NAMESPACE> create -f job.<you>.<name>.yaml
+#   kubectl -n <NAMESPACE> get pods -l eidf/user=<USERNAME> -w
+#   kubectl -n <NAMESPACE> exec -it <pod-name> -- /bin/bash
+#   kubectl -n <NAMESPACE> delete job <job-name>      # when you are done
+###############################################################################
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: gpu-dev-<USERNAME_SAFE>-
+  labels:
+    kueue.x-k8s.io/queue-name: <NAMESPACE>-user-queue
+    eidf/user: "<USERNAME>"
+spec:
+  completions: 1
+  backoffLimit: 0
+  activeDeadlineSeconds: 86400         # a forgotten pod is stopped after 24h
+  ttlSecondsAfterFinished: 1800
+  template:
+    metadata:
+      labels:
+        eidf/user: "<USERNAME>"
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: <USER_ID>
+        runAsGroup: <GROUP_ID>
+        runAsNonRoot: true
+      # imagePullSecrets:
+      #   - name: <PULL_SECRET>
+      # A new csi-cephfs-sc PVC is owned by root with mode 0755, so a non-root
+      # container cannot write to it. This root init container hands the PVC
+      # to your uid/gid once; later runs skip the chown.
+      initContainers:
+        - name: init-pvc-perms
+          image: busybox:1.36
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              if [ "$(stat -c '%u:%g' /pvc)" != "<USER_ID>:<GROUP_ID>" ]; then
+                chown <USER_ID>:<GROUP_ID> /pvc
+                chmod 2775 /pvc
+              fi
+          # Init containers need requests and limits too. Without them the
+          # namespace quota rejects the pod: kueue admits the Job but no pod
+          # ever appears (a FailedCreate event on the Job is the only sign).
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits:   { cpu: 100m, memory: 64Mi }
+          volumeMounts:
+            - { name: pvc, mountPath: /pvc }
+      containers:
+        - name: main
+          image: <IMAGE>                   # e.g. nvcr.io/nvidia/pytorch:25.01-py3
+          command: ["/bin/bash", "-c", "sleep infinity"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: HOME
+              value: "/tmp"
+            - name: HF_HOME
+              value: "/pvc/hf"
+            - name: TORCH_HOME
+              value: "/pvc/cache/torch"
+            - name: XDG_CACHE_HOME
+              value: "/pvc/cache"
+          # <SECRET_ENV_HOOK>
+          resources:
+            requests:
+              cpu: 4
+              memory: 16Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: 4
+              memory: 16Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - { name: dshm, mountPath: /dev/shm }
+            - { name: pvc,  mountPath: /pvc }
+            # - { name: nfs,  mountPath: /data }
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+        - name: pvc
+          persistentVolumeClaim:
+            claimName: <PVC_NAME>
+        # - name: nfs
+        #   nfs:
+        #     server: <NFS_SERVER>
+        #     path: /
+      nodeSelector:
+        nvidia.com/gpu.product: <GPU_PRODUCT>   # e.g. NVIDIA-A100-SXM4-40GB-MIG-3g.20gb
