@@ -1,0 +1,89 @@
+###############################################################################
+# GPU batch Job for the EIDF GPU Service: runs one command and exits.
+#
+# Copy this file, replace every <PLACEHOLDER>, then:
+#   kubectl -n <NAMESPACE> create -f job.<you>.<name>.yaml
+#   kubectl -n <NAMESPACE> get pods -l eidf/user=<USERNAME> -w
+#   kubectl -n <NAMESPACE> logs -f <pod-name>
+###############################################################################
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: gpu-<USERNAME_SAFE>-
+  labels:
+    kueue.x-k8s.io/queue-name: <NAMESPACE>-user-queue
+    # Identifies whose workload this is; some projects require it (see FAQ).
+    eidf/user: "<USERNAME>"
+spec:
+  completions: 1
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 1800        # finished Jobs clean themselves up
+  template:
+    metadata:
+      labels:
+        eidf/user: "<USERNAME>"
+    spec:
+      restartPolicy: Never
+      # Run as your VM uid/gid (`id -u`, `id -g`) so files you write to shared
+      # storage are owned by you, not root.
+      securityContext:
+        runAsUser: <USER_ID>
+        runAsGroup: <GROUP_ID>
+        runAsNonRoot: true
+      # Only needed for images in a private registry:
+      # imagePullSecrets:
+      #   - name: <PULL_SECRET>
+      containers:
+        - name: main
+          image: <IMAGE>                   # e.g. nvcr.io/nvidia/pytorch:25.01-py3
+          env:
+            - name: PYTHONUNBUFFERED       # print() shows up in kubectl logs live
+              value: "1"
+            - name: HOME                   # writable home for a non-root user
+              value: "/tmp"
+            # Python env built by env-build-job.yaml (delete if unused).
+            - name: VIRTUAL_ENV
+              value: "/pvc/envs/<ENV_NAME>"
+            - name: PATH
+              value: "/pvc/envs/<ENV_NAME>/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            # Model and package caches on the PVC, reused across Jobs.
+            - name: HF_HOME
+              value: "/pvc/hf"
+            - name: TORCH_HOME
+              value: "/pvc/cache/torch"
+            - name: XDG_CACHE_HOME
+              value: "/pvc/cache"
+          # <SECRET_ENV_HOOK>
+          command: ["/bin/bash", "-c"]
+          # A block scalar takes the command as-is, quotes included.
+          args:
+            - |
+              <COMMAND>
+          resources:                       # requests == limits
+            requests:
+              cpu: 8
+              memory: 32Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: 8
+              memory: 32Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - { name: dshm, mountPath: /dev/shm }
+            - { name: pvc,  mountPath: /pvc }
+            # - { name: nfs,  mountPath: /data }
+      volumes:
+        - name: dshm                       # PyTorch DataLoader shared memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 32Gi
+        - name: pvc                        # CephFS PVC from pvc.yaml
+          persistentVolumeClaim:
+            claimName: <PVC_NAME>
+        # Optional: your project's NFS share, if it is exported to the GPU Service.
+        # - name: nfs
+        #   nfs:
+        #     server: <NFS_SERVER>
+        #     path: /
+      nodeSelector:
+        nvidia.com/gpu.product: <GPU_PRODUCT>   # e.g. NVIDIA-A100-SXM4-80GB

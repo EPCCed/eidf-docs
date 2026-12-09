@@ -1,0 +1,86 @@
+###############################################################################
+# vLLM Job: serves a Hugging Face model through an OpenAI-compatible API.
+#
+# Copy this file and vllm-service.yaml, replace every <PLACEHOLDER>, then:
+#   kubectl -n <NAMESPACE> create -f vllm.<you>.yaml
+#   kubectl -n <NAMESPACE> create -f vllm-service.<you>.yaml
+#   kubectl -n <NAMESPACE> port-forward svc/vllm-<USERNAME_SAFE> 8000:8000
+#   curl http://localhost:8000/v1/models
+#   kubectl -n <NAMESPACE> delete job <job-name>      # stop serving
+###############################################################################
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: vllm-<USERNAME_SAFE>-
+  labels:
+    kueue.x-k8s.io/queue-name: <NAMESPACE>-user-queue
+    eidf/user: "<USERNAME>"
+spec:
+  completions: 1
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 1800
+  template:
+    metadata:
+      labels:
+        app: vllm
+        eidf/user: "<USERNAME>"        # vllm-service.yaml selects on these two
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: <USER_ID>
+        runAsGroup: <GROUP_ID>
+        runAsNonRoot: true
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:<VLLM_VERSION>   # pin a release, e.g. v0.11.0
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: HOME
+              value: "/tmp"
+            - name: MODEL
+              value: "<MODEL>"             # e.g. Qwen/Qwen2.5-7B-Instruct
+            - name: HF_HOME                # weights are downloaded once, then reused
+              value: "/pvc/hf"
+            - name: XDG_CACHE_HOME
+              value: "/pvc/cache"
+          # Gated models need HF_TOKEN: see the skill's secrets step.
+          # <SECRET_ENV_HOOK>
+          command: ["/bin/bash", "-c"]
+          # --tensor-parallel-size must equal the nvidia.com/gpu count below.
+          args:
+            - |
+              exec vllm serve "$MODEL" \
+                --host 0.0.0.0 --port 8000 \
+                --tensor-parallel-size 1 \
+                --gpu-memory-utilization 0.90 \
+                --max-model-len 8192
+          ports:
+            - { containerPort: 8000, name: http }
+          readinessProbe:                  # Ready once the model has loaded
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 60
+          resources:
+            requests:
+              cpu: 8
+              memory: 64Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: 8
+              memory: 64Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - { name: dshm, mountPath: /dev/shm }
+            - { name: pvc,  mountPath: /pvc }
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Gi
+        - name: pvc
+          persistentVolumeClaim:
+            claimName: <PVC_NAME>
+      nodeSelector:
+        nvidia.com/gpu.product: <GPU_PRODUCT>   # e.g. NVIDIA-H100-80GB-HBM3

@@ -1,0 +1,102 @@
+###############################################################################
+# CPU-only Job that builds a Python virtual environment on the CephFS PVC.
+#
+# Put your requirements in a ConfigMap first (rerun with --dry-run=client -o
+# yaml | kubectl apply -f - to update it), then create this Job:
+#   kubectl -n <NAMESPACE> create configmap <ENV_NAME>-reqs --from-file=requirements.txt
+#   kubectl -n <NAMESPACE> create -f job.<you>.env-build.yaml
+#   kubectl -n <NAMESPACE> logs -f <pod-name>
+#
+# The env lands in /pvc/envs/<ENV_NAME>; job-batch.yaml puts it on PATH.
+###############################################################################
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: env-build-<USERNAME_SAFE>-
+  labels:
+    kueue.x-k8s.io/queue-name: <NAMESPACE>-user-queue
+    eidf/user: "<USERNAME>"
+spec:
+  completions: 1
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 1800
+  template:
+    metadata:
+      labels:
+        eidf/user: "<USERNAME>"
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: <USER_ID>
+        runAsGroup: <GROUP_ID>
+        runAsNonRoot: true
+      # A new csi-cephfs-sc PVC is owned by root with mode 0755, so a non-root
+      # container cannot write to it. This root init container hands the PVC
+      # to your uid/gid once; later runs skip the chown.
+      initContainers:
+        - name: init-pvc-perms
+          image: busybox:1.36
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              if [ "$(stat -c '%u:%g' /pvc)" != "<USER_ID>:<GROUP_ID>" ]; then
+                chown <USER_ID>:<GROUP_ID> /pvc
+                chmod 2775 /pvc
+              fi
+          # Init containers need requests and limits too. Without them the
+          # namespace quota rejects the pod: kueue admits the Job but no pod
+          # ever appears (a FailedCreate event on the Job is the only sign).
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits:   { cpu: 100m, memory: 64Mi }
+          volumeMounts:
+            - { name: pvc, mountPath: /pvc }
+      containers:
+        - name: env-build
+          image: python:3.12-slim
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: HOME
+              value: "/tmp"
+            - name: UV_CACHE_DIR             # download cache stays in the pod
+              value: "/tmp/uv-cache"
+            - name: UV_LINK_MODE
+              value: "copy"
+            # Python itself goes on the PVC, so the env works in any image.
+            - name: UV_PYTHON_INSTALL_DIR
+              value: "/pvc/python"
+          command: ["/bin/bash", "-ce"]
+          args:
+            - |
+              mkdir -p /pvc/envs /pvc/hf /pvc/cache /tmp/uv-pkg
+              python3 -m pip install --no-cache-dir --target /tmp/uv-pkg uv
+              export PYTHONPATH=/tmp/uv-pkg PATH="/tmp/uv-pkg/bin:${PATH}"
+
+              uv python install --no-bin 3.12
+              PY_BIN=$(ls -1 /pvc/python/cpython-3.12*/bin/python3 | head -n 1)
+              uv venv --clear -p "${PY_BIN}" "/pvc/envs/<ENV_NAME>"
+              uv pip install --python "/pvc/envs/<ENV_NAME>/bin/python" \
+                --requirement /reqs/requirements.txt
+              echo "Built /pvc/envs/<ENV_NAME>"
+          resources:
+            requests:
+              cpu: 4
+              memory: 16Gi
+            limits:
+              cpu: 4
+              memory: 16Gi
+          volumeMounts:
+            - { name: pvc,  mountPath: /pvc }
+            - { name: reqs, mountPath: /reqs }
+      volumes:
+        - name: pvc
+          persistentVolumeClaim:
+            claimName: <PVC_NAME>
+        - name: reqs
+          configMap:
+            name: <ENV_NAME>-reqs

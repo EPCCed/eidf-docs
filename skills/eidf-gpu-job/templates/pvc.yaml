@@ -1,0 +1,23 @@
+###############################################################################
+# ReadWriteMany CephFS PVC for Python environments, model caches and outputs.
+#
+# Copy this file, replace every <PLACEHOLDER>, then:
+#   kubectl -n <NAMESPACE> create -f pvc.<you>.yaml
+#   kubectl -n <NAMESPACE> get pvc <PVC_NAME>         # wait for Bound
+#
+# The PVC counts against the project's storage quota, is only visible inside
+# pods, and is not backed up: keep anything you cannot rebuild elsewhere.
+###############################################################################
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: <PVC_NAME>
+  labels:
+    eidf/user: "<USERNAME>"
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: <PVC_SIZE>              # e.g. 100Gi
+  storageClassName: csi-cephfs-sc
