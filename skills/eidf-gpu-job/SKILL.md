@@ -95,7 +95,9 @@ docker-registry`. Never type a registry password into a command yourself.
 | build a Python environment on that storage | `templates/env-build-job.yaml` |
 
 The GPU templates mount a CephFS PVC at `/pvc`. If the user has none yet,
-create one with `pvc.yaml` first.
+create one with `pvc.yaml` first. A new PVC is owned by root, so every
+template that mounts it has a small root init container that hands it to the
+user's uid on first use. Keep it.
 
 **Interactive pods hold a GPU whether or not anything runs on them.** Ask
 what the user will run once inside. If it is a concrete command, offer the
@@ -121,6 +123,7 @@ Copy the template to `job.<username_safe>.<short-name>.yaml` and replace:
 | `<PVC_SIZE>` | e.g. `100Gi` (`pvc.yaml`) |
 | `<ENV_NAME>` | directory under `/pvc/envs/`, e.g. `myproj-py312` |
 | `<MODEL>`, `<VLLM_VERSION>` | Hugging Face model id and a vLLM release (vLLM templates) |
+| `<SERVE_NAME>` | a name unique to this server, e.g. `<username_safe>-qwen7b`; it ties the Job to its own Service |
 | `<SECRET_ENV_HOOK>` | Step 6 |
 
 `<USERNAME>` and `<USERNAME_SAFE>` are not interchangeable. An underscore or
@@ -200,8 +203,6 @@ and caches on a ReadWriteMany CephFS PVC:
    kubectl -n <NAMESPACE> create -f job.<username_safe>.env-build.yaml
    ```
 
-   Its root init container hands the new PVC (owned by root, mode 0755) to
-   the user's uid once; non-root containers cannot write to it otherwise.
 1. `job-batch.yaml` already puts `/pvc/envs/<ENV_NAME>` on `PATH` and the
    caches under `/pvc`.
 

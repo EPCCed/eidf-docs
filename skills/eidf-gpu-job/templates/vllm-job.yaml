@@ -4,7 +4,7 @@
 # Copy this file and vllm-service.yaml, replace every <PLACEHOLDER>, then:
 #   kubectl -n <NAMESPACE> create -f vllm.<you>.yaml
 #   kubectl -n <NAMESPACE> create -f vllm-service.<you>.yaml
-#   kubectl -n <NAMESPACE> port-forward svc/vllm-<USERNAME_SAFE> 8000:8000
+#   kubectl -n <NAMESPACE> port-forward svc/vllm-<SERVE_NAME> 8000:8000
 #   curl http://localhost:8000/v1/models
 #   kubectl -n <NAMESPACE> delete job <job-name>      # stop serving
 ###############################################################################
@@ -23,13 +23,39 @@ spec:
     metadata:
       labels:
         app: vllm
-        eidf/user: "<USERNAME>"        # vllm-service.yaml selects on these two
+        eidf/user: "<USERNAME>"
+        vllm-instance: <SERVE_NAME>    # vllm-service.yaml selects on this
     spec:
       restartPolicy: Never
       securityContext:
         runAsUser: <USER_ID>
         runAsGroup: <GROUP_ID>
         runAsNonRoot: true
+      # A new csi-cephfs-sc PVC is owned by root with mode 0755, so a non-root
+      # container cannot write to it. This root init container hands the PVC
+      # to your uid/gid once; later runs skip the chown.
+      initContainers:
+        - name: init-pvc-perms
+          image: busybox:1.36
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              if [ "$(stat -c '%u:%g' /pvc)" != "<USER_ID>:<GROUP_ID>" ]; then
+                chown <USER_ID>:<GROUP_ID> /pvc
+                chmod 2775 /pvc
+              fi
+          # Init containers need requests and limits too. Without them the
+          # namespace quota rejects the pod: kueue admits the Job but no pod
+          # ever appears (a FailedCreate event on the Job is the only sign).
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits:   { cpu: 100m, memory: 64Mi }
+          volumeMounts:
+            - { name: pvc, mountPath: /pvc }
       containers:
         - name: vllm
           image: vllm/vllm-openai:<VLLM_VERSION>   # pin a release, e.g. v0.11.0

@@ -23,11 +23,12 @@ The skill writes YAML files and suggests commands. It does not need any extra ac
 The skill uses the [Agent Skills](https://agentskills.io/) format (a `SKILL.md` file plus templates). For Claude Code, copy it into your skills folder on the login VM:
 
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/EPCCed/eidf-docs.git /tmp/eidf-docs
-git -C /tmp/eidf-docs sparse-checkout set skills/eidf-gpu-job
-mkdir -p ~/.claude/skills
-cp -r /tmp/eidf-docs/skills/eidf-gpu-job ~/.claude/skills/
-rm -rf /tmp/eidf-docs
+tmp=$(mktemp -d) &&
+git clone --depth 1 --filter=blob:none --sparse https://github.com/EPCCed/eidf-docs.git "$tmp" &&
+git -C "$tmp" sparse-checkout set skills/eidf-gpu-job &&
+mkdir -p ~/.claude/skills &&
+cp -r "$tmp/skills/eidf-gpu-job" ~/.claude/skills/ &&
+rm -rf "$tmp"
 ```
 
 For other assistants that support Agent Skills, copy the same folder to the skills location their documentation gives.

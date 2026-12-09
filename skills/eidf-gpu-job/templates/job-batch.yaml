@@ -33,6 +33,31 @@ spec:
       # Only needed for images in a private registry:
       # imagePullSecrets:
       #   - name: <PULL_SECRET>
+      # A new csi-cephfs-sc PVC is owned by root with mode 0755, so a non-root
+      # container cannot write to it. This root init container hands the PVC
+      # to your uid/gid once; later runs skip the chown.
+      initContainers:
+        - name: init-pvc-perms
+          image: busybox:1.36
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              if [ "$(stat -c '%u:%g' /pvc)" != "<USER_ID>:<GROUP_ID>" ]; then
+                chown <USER_ID>:<GROUP_ID> /pvc
+                chmod 2775 /pvc
+              fi
+          # Init containers need requests and limits too. Without them the
+          # namespace quota rejects the pod: kueue admits the Job but no pod
+          # ever appears (a FailedCreate event on the Job is the only sign).
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits:   { cpu: 100m, memory: 64Mi }
+          volumeMounts:
+            - { name: pvc, mountPath: /pvc }
       containers:
         - name: main
           image: <IMAGE>                   # e.g. nvcr.io/nvidia/pytorch:25.01-py3
