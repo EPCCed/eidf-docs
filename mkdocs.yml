@@ -87,6 +87,7 @@ nav:
       - "Quickstart": services/jhub/quickstart.md
     - "Cirrus HPC System":
       - "Overview": services/cirrus/index.md
+      - "User accounts on Cirrus": services/cirrus/account-management.md
   - "Data Services":
     - "EIDF S3":
       - "Overview": services/s3/index.md
