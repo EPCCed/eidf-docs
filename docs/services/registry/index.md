@@ -20,7 +20,7 @@ For more information on how to work with ECIR, refer to [Working with ECIR](./wo
 
 ### Vulnerability scanning by Trivy
 
-All images in the ECIR will be scanned by [Trivy](https://trivy.dev/latest/) by default. A vulnerability report will be available shortly after push to the repositories for all new or updated images.
+All images in the ECIR will be scanned by [Trivy](https://trivy.dev/docs/latest/guide/) by default. A vulnerability report will be available shortly after push to the repositories for all new or updated images.
 
 The report will highlight fixable known issues.
 
