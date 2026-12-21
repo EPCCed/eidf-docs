@@ -164,7 +164,7 @@ Queen Margaret University,EH21 6UU
     | X-Amz-Credential    | URL-encoded credential of form `<access_key>/<date>/<s3_service_region>/s3/aws4_request`. Note, URL-encoding converts `/` to `%2F`. |
     | X-Amz-Date          | Date and time URL was created, of form `<YYYY><MM><DD><HH><MM><SS>Z` |
     | X-Amz-Expires       | Time (seconds) after which URL expires |
-    | X-Amz-SignedHeaders | HTTP headers used to calculate signature | 
+    | X-Amz-SignedHeaders | HTTP headers used to calculate signature |
     | X-Amz-Signature     | Signature to authenticate request |
 
     For more information, see [Authenticating Requests: Using Query Parameters (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-query-string-auth.html).
@@ -209,7 +209,7 @@ Any attempt to use the URL after the expiry results in an 'HTTP/1.1 403 Forbidde
 
 !!! Warning "Expiry times must be no greater than 604800 seconds (7 days)"
 
-    Any expiry time can be set. However, if you set an expiry time greater than 604800 seconds (7 days), then anyone using the URL will get an 'HTTP/1.1 403 Forbidden' error with response: 
+    Any expiry time can be set. However, if you set an expiry time greater than 604800 seconds (7 days), then anyone using the URL will get an 'HTTP/1.1 403 Forbidden' error with response:
 
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
@@ -305,10 +305,7 @@ The script can be run as follows.
 python create_presigned_download_url.py <bucket> <key> <expiry>
 ```
 
-where:
-
-* `<bucket>` is assumed to exist and have a file with key, `<key>`.
-* `<expiry>` is an expiry time in seconds. The maximum allowed is 604800 seconds (7 days).
+where `<bucket>` is assumed to exist and have a file with key, `<key>` and `<expiry>` is an expiry time in seconds. The maximum allowed is 604800 seconds (7 days).
 
 The presigned S3 download URL is printed.
 
@@ -320,7 +317,6 @@ https://s3.eidf.ac.uk/mybucket/downloads/edinburgh.csv?X-Amz-Algorithm=AWS4-HMAC
 ```
 
 The URL can now be shared with a collaborator who can use the URL via a browser or programmatically, by issuing an HTTP GET request, to download the file. For example, using cURL:
-
 
 ```bash
 $ curl -s -i -X GET https://s3.eidf.ac.uk/mybucket/downloads/edinburgh.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=1234567890ABCDEF1234%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T162443Z&X-Amz-Expires=15&X-Amz-SignedHeaders=host&X-Amz-Signature=bd534b3b2d956f3ac514a794ca6220817b25f57fa354458a3c853b07fd38d2de
@@ -528,11 +524,7 @@ The script can be run as follows.
 python create_presigned_upload_url.py <bucket> <key> <expiry>
 ```
 
-where:
-
-* `<bucket>` is assumed to exist.
-* `<key>` is the key to be given to the file when uploaded into `<bucket>`.
-* `<expiry>` is an expiry time in seconds. The maximum allowed is 604800 seconds (7 days).
+where `<bucket>` is assumed to exist, `<key>` is the key to be given to the file when uploaded into `<bucket>`, and `<expiry>` is an expiry time in seconds. The maximum allowed is 604800 seconds (7 days).
 
 The presigned S3 upload URL is printed.
 
@@ -545,7 +537,9 @@ https://s3.eidf.ac.uk/mybucket/uploads/city.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256
 
 !!! Info "Why require `bucket-owner-full-control`?"
 
-    The URL requires that the uploader grant full control over the uploaded file to the bucket owner. By default, the owner of the uploaded file is the S3 account associated with the access token used to create the presigned URL. If using a dedicated S3 account for provisioning presigned upload links, as recommended in [Create an S3 account for presigned URLs](#create-an-s3-account-for-presigned-urls) earlier, then requiring this grant allows for the bucket owner to access any files that have been uploaded.
+    The URL requires that the uploader grant full control over the uploaded file to the bucket owner. By default, the owner of the uploaded file is the S3 account associated with the access token used to create the presigned URL.
+
+    If using a dedicated S3 account for provisioning presigned upload links, as recommended in [Create an S3 account for presigned URLs](#create-an-s3-account-for-presigned-urls) earlier, then requiring this grant allows for the bucket owner to access any files that have been uploaded.
 
 The URL can now be shared with a collaborator who can use the URL programmatically, by issuing an HTTP PUT request, to upload the file, with the requirement that the HTTP request include a `x-amz-acl: bucket-owner-full-control` header. For example, using cURL:
 
@@ -569,7 +563,9 @@ If the  `x-amz-acl: bucket-owner-full-control` header is not provided, then any 
 
 ## Create a presigned URL to upload multiple files to a bucket using Python
 
-Boto3's [generate_presigned_post](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html) can also be used to create presigned URLs for file uploads. This function allows for richer constraints on the file uploads, for example, mandating minimum and maximum file sizes or content types. It can also be used to provide reusable URLs that can be used to upload multiple files into a bucket. Rather than a URL that can be used with HTTP PUT, this function returns a URL to be used with HTTP POST and the expected form fields for the HTTP POST.
+Boto3's [generate_presigned_post](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html) can also be used to create presigned URLs for file uploads. This function allows for richer constraints on the file uploads, for example, mandating minimum and maximum file sizes or content types.
+
+This function can also be used to provide reusable URLs that can be used to upload multiple files into a bucket. Rather than a URL that can be used with HTTP PUT, this function returns a URL to be used with HTTP POST and the expected form fields for the HTTP POST.
 
 Below is the source code for an example Python script, `create_presigned_multi_file_upload_url.py` that creates a presigned upload link for uploading multiple files into a bucket and which enforces a maximum file size.
 
@@ -694,7 +690,7 @@ if curl_file:
 
 !!! Note "Presigned URLs created by `generate_presigned_post` need to prefix prefix bucket names with EIDF project names"
 
-    Both `generate_presigned_url` and `generate_presigned_post` return a `url` field in their response which includes the bucket name e.g., `https://s3.eidf.ac.uk/mybucket`. 
+    Both `generate_presigned_url` and `generate_presigned_post` return a `url` field in their response which includes the bucket name e.g., `https://s3.eidf.ac.uk/mybucket`.
 
     For `generate_presigned_url`, as the presigned URL includes an access key, the EIDF S3 Service itself can infer from the access key the associated project.
 
@@ -708,25 +704,22 @@ python create_presigned_multi_file_upload_url.py \
     [<curl_file>]
 ```
 
-where:
-
-* `<bucket>` is assumed to exist and belong to a user of `<project>`.
-* `<prefix>` is the prefix to be given to the file keys when uploaded into `<bucket>`.
-* `<max_size>` is a maximum file size in bytes.
-* `<expiry>` is an expiry time in seconds. The maximum allowed is 604800 seconds (7 days).
+where: `<bucket>` is assumed to exist and belong to a user of `<project>`, `<prefix>` is the prefix to be given to the file keys when uploaded into `<bucket>`, `<max_size>` is a maximum file size in bytes, and `<expiry>` is an expiry time in seconds. The maximum allowed is 604800 seconds (7 days).
 
 The following are printed:
 
-* Presigned URL to POST to.
-* Required form fields for POST to presigned URL.
-* Presigned URL policy document (base64-decoded).
+- Presigned URL to POST to.
+- Required form fields for POST to presigned URL.
+- Presigned URL policy document (base64-decoded).
 
 If `<curl_file>` is provided, then a bash script with the cURL command to POST files to the presigned URL is written to this file. The bash script accepts a file to upload as an argument and can be run as follows:
+
 ```bash
-bash <curl_file> <file_to_upload> 
+bash <curl_file> <file_to_upload>
 ```
 
 For example:
+
 ```bash
 $ python create_presigned_multi_file_upload_url.py eidfNNN mybucket uploads 1024 15 upload.sh
 Required form fields for POST to presigned URL:
@@ -743,6 +736,7 @@ Presigned URL policy document (base64-decoded):
 
 b'{"expiration": "2026-12-17T16:25:32Z", "conditions": [["content-length-range", 1, 1024], {"acl": "bucket-owner-full-control"}, {"bucket": "mybucket"}, ["starts-with", "$key", "uploads/"], {"x-amz-algorithm": "AWS4-HMAC-SHA256"}, {"x-amz-credential": "1234567890ABCDEF1234/20261217/us-east-1/s3/aws4_request"}, {"x-amz-date": "20261217T162517Z"}]}'
 ```
+
 ```bash
 $ cat upload.sh
 curl -i -X POST https://s3.eidf.ac.uk/eidfNNN:mybucket \
