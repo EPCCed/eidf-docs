@@ -101,7 +101,7 @@ Use of such an account also allows for you to keep a separation between accounts
 
 !!! Info "S3 accounts and quotas"
 
-    Though the S3 account suggested above only has a quota of 1 byte, this does not prevent uploads of files greater than 1 byte. It is the quota of the bucket owner, plus any additional constraints, that determines the size of files that can be uploaded.
+    Though the S3 account suggested above only has a quota of 1 byte, this does not prevent the account for being used to upload files greater than 1 byte. It is the quota of the bucket owner, plus any additional constraints, that determines the size of files that can be uploaded.
 
 ## Delete an S3 account
 
