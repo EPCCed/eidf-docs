@@ -14,7 +14,7 @@
         <link rel="prev" href="../python/">
       
       
-        <link rel="next" href="../s3browser/">
+        <link rel="next" href="../presigned-urls/">
       
       
       <link rel="icon" href="../../../images/favicon.ico">
@@ -22,7 +22,7 @@
     
     
       
-        <title>Using S3 policies - EIDF User Documentation</title>
+        <title>Using policies to share data - EIDF User Documentation</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#using-s3-policies" class="md-skip">
+        <a href="#using-policies-to-share-data" class="md-skip">
           Skip to content
         </a>
       
@@ -120,7 +120,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Using S3 policies
+              Using policies to share data
             
           </span>
         </div>
@@ -1845,7 +1845,7 @@
   
   
   <span class="md-ellipsis">
-    Using S3 policies
+    Using policies to share data
     
   </span>
   
@@ -1858,7 +1858,7 @@
   
   
   <span class="md-ellipsis">
-    Using S3 policies
+    Using policies to share data
     
   </span>
   
@@ -1983,22 +1983,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#grant-read-only-access-to-another-projects-s3-account" class="md-nav__link">
+  <a href="#grant-read-only-access-to-another-s3-account" class="md-nav__link">
     <span class="md-ellipsis">
-      Grant read-only access to another project's S3 account
+      Grant read-only access to another S3 account
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#grant-read-write-access-to-another-projects-s3-account" class="md-nav__link">
+  <a href="#grant-read-write-access-to-another-s3-account" class="md-nav__link">
     <span class="md-ellipsis">
-      Grant read-write access to another project's S3 account
+      Grant read-write access to another S3 account
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Grant read-write access to another project&#39;s S3 account">
+    <nav class="md-nav" aria-label="Grant read-write access to another S3 account">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2015,19 +2015,33 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#create-an-anonymous-s3-download-link-for-a-project-bucket" class="md-nav__link">
-    <span class="md-ellipsis">
-      Create an anonymous S3 download link for a project bucket
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../presigned-urls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using presigned URLs to share data
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -3416,22 +3430,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#grant-read-only-access-to-another-projects-s3-account" class="md-nav__link">
+  <a href="#grant-read-only-access-to-another-s3-account" class="md-nav__link">
     <span class="md-ellipsis">
-      Grant read-only access to another project's S3 account
+      Grant read-only access to another S3 account
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#grant-read-write-access-to-another-projects-s3-account" class="md-nav__link">
+  <a href="#grant-read-write-access-to-another-s3-account" class="md-nav__link">
     <span class="md-ellipsis">
-      Grant read-write access to another project's S3 account
+      Grant read-write access to another S3 account
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Grant read-write access to another project&#39;s S3 account">
+    <nav class="md-nav" aria-label="Grant read-write access to another S3 account">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3445,15 +3459,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#create-an-anonymous-s3-download-link-for-a-project-bucket" class="md-nav__link">
-    <span class="md-ellipsis">
-      Create an anonymous S3 download link for a project bucket
-    </span>
-  </a>
   
 </li>
       
@@ -3476,7 +3481,7 @@
   
 
 
-<h1 id="using-s3-policies">Using S3 policies</h1>
+<h1 id="using-policies-to-share-data">Using policies to share data</h1>
 <p>S3 policies allow you to control who can use a bucket, or the files within the bucket, what they can do with these, and when. Rich project-specific policies, enforcing fine-grained access control, can be applied to both buckets and files.</p>
 <p><strong>Author's Note</strong>: Commands and code on this page were checked using a EIDF VM, Ubuntu 24.04.4 LTS (noble) with AWS CLI 2.36.36, Python 3.12.3, Boto3 1.43.97.</p>
 <hr />
@@ -3487,7 +3492,7 @@
 <span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ProjectListGetDelete"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GuestListGetDelete"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"AWS"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -3505,7 +3510,7 @@
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ProjectPut"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GuestPut"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"AWS"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -3572,7 +3577,7 @@
 </div>
 <div class="admonition info">
 <p class="admonition-title">More information on S3 policies</p>
-<p>The foregoing is a necessarily brief introduction to S3 policies. For more information, see, for example, AWS pages on:</p>
+<p>The foregoing is a necessarily brief introduction to the rich topic of S3 policies. For more information, see, for example, AWS pages on:</p>
 <ul>
 <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html">Policies and permissions in Amazon S3</a></li>
 <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html">IAM JSON policy element reference</a></li>
@@ -3657,14 +3662,14 @@
 <span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PublicListBucket"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PublicList"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"*"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:ListBucket"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::mybucket"</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PublicReadGetObject"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PublicGet"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"*"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:GetObject"</span><span class="p">,</span>
@@ -3680,11 +3685,11 @@
 <div class="highlight"><pre><span></span><code>"Resource": "arn:aws:s3:::&lt;bucket&gt;"
 "Resource": "arn:aws:s3:::&lt;bucket&gt;/*"
 </code></pre></div>
-<p>In contrast, he policy set by the <a href="../s3browser/">EIDF S3 Browser</a> when used to <a href="../s3browser/#make-a-bucket-publicly-readable">Make a bucket publicly readable</a> does include the project name:</p>
+<p>In contrast, the policy set by the <a href="../s3browser/">EIDF S3 Browser</a> when used to <a href="../s3browser/#make-a-bucket-publicly-readable">Make a bucket publicly readable</a> does include the project name:</p>
 <div class="highlight"><pre><span></span><code>"Resource": "arn:aws:s3::eidfNNN:&lt;bucket&gt;"
 "Resource": "arn:aws:s3::eidfNNN:&lt;bucket&gt;/*"
 </code></pre></div>
-<p>In this example, citing the project name, <code>eidfNNN</code>, in the S3 <code>Resource</code> values, is optional. Within the S3 service, the policy is attached to a specific bucket within a project, and the S3 service itself can infer from the bucket name the associated project.</p>
+<p>In this example, citing the project name, <code>eidfNNN</code>, in the S3 <code>Resource</code> values, is optional. Within the EIDF S3 Service, the policy is attached to a specific bucket within a project, and the EIDF S3 Service itself can infer from the bucket name the associated project.</p>
 </div>
 <p>Here is the same policy document, defined programmatically in Python:</p>
 <div class="highlight"><pre><span></span><code><span class="n">bucket_name</span> <span class="o">=</span> <span class="s1">'mybucket'</span>
@@ -3695,30 +3700,31 @@
     <span class="s2">"Version"</span><span class="p">:</span> <span class="s2">"2012-10-17"</span><span class="p">,</span>
     <span class="s2">"Statement"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"PublicListBucket"</span><span class="p">,</span>
+            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"PublicList"</span><span class="p">,</span>
             <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Allow"</span><span class="p">,</span>
             <span class="s2">"Principal"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span>
             <span class="s2">"Action"</span><span class="p">:</span> <span class="s2">"s3:ListBucket"</span><span class="p">,</span>
             <span class="s2">"Resource"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"arn:aws:s3:::</span><span class="si">{</span><span class="n">bucket_name</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">},</span>
         <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"PublicReadGetObject"</span><span class="p">,</span>
+            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"PublicGet"</span><span class="p">,</span>
             <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Allow"</span><span class="p">,</span>
             <span class="s2">"Principal"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span>
             <span class="s2">"Action"</span><span class="p">:</span> <span class="s2">"s3:GetObject"</span><span class="p">,</span>
             <span class="s2">"Resource"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"arn:aws:s3:::</span><span class="si">{</span><span class="n">bucket_name</span><span class="si">}</span><span class="s2">/*"</span>
-            <span class="p">}</span>
-        <span class="p">]</span>
-    <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">]</span>
+<span class="p">}</span>
 </code></pre></div>
+<p>The policy document is defined as a Python dictionary which is identical to the JSON policy document except that its values are implemented as Python variables to allow for the policy to be more easily customised.</p>
 <hr />
-<h2 id="grant-read-only-access-to-another-projects-s3-account">Grant read-only access to another project's S3 account</h2>
+<h2 id="grant-read-only-access-to-another-s3-account">Grant read-only access to another S3 account</h2>
 <p>Here is a policy document which grants read-only access to a bucket, <code>mybucket</code>, to an S3 account, <code>abcuser</code>, belonging to a project, <code>eidfABC</code>. Anyone with an access key and secret associated with the S3 account <code>abcuser</code> can read from the bucket.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ProjectReadOnlyBucket"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GuestListGet"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"AWS"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -3749,7 +3755,7 @@
     <span class="s2">"Version"</span><span class="p">:</span> <span class="s2">"2012-10-17"</span><span class="p">,</span>
     <span class="s2">"Statement"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"ProjectReadOnlyBucket"</span><span class="p">,</span>
+            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"GuestListGet"</span><span class="p">,</span>
             <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Allow"</span><span class="p">,</span>
             <span class="s2">"Principal"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"AWS"</span><span class="p">:</span> <span class="p">[</span>
@@ -3768,14 +3774,18 @@
     <span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Grant read-only access to other S3 accounts in your own project</p>
+<p>Here, we are granting access to the bucket to an S3 account belonging to another project. However, this policy can also be used to grant access to the bucket to another S3 account in your own project. This can be done by citing your own EIDF project ID as the guest project.</p>
+</div>
 <hr />
-<h2 id="grant-read-write-access-to-another-projects-s3-account">Grant read-write access to another project's S3 account</h2>
+<h2 id="grant-read-write-access-to-another-s3-account">Grant read-write access to another S3 account</h2>
 <p>Here is a policy document which grants read-write access to a bucket, <code>mybucket</code>, to an S3 account, <code>abcuser</code>, belonging to a project, <code>eidfABC</code>. Anyone with an access key and secret associated with the S3 account <code>abcuser</code> can read from or write to the bucket or delete files in it.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ProjectReadWriteBucket"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GuestListGetPutDelete"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"AWS"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -3808,7 +3818,7 @@
     <span class="s2">"Version"</span><span class="p">:</span> <span class="s2">"2012-10-17"</span><span class="p">,</span>
     <span class="s2">"Statement"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"ProjectReadWriteBucket"</span><span class="p">,</span>
+            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"GuestListGetPutDelete"</span><span class="p">,</span>
             <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Allow"</span><span class="p">,</span>
             <span class="s2">"Principal"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"AWS"</span><span class="p">:</span> <span class="p">[</span>
@@ -3829,8 +3839,12 @@
     <span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Grant read-write access to other S3 accounts in your own project</p>
+<p>Here, we are granting access to the bucket to an S3 account belonging to another project. However, this policy can also be used to grant access to the bucket to another S3 account in your own project. This can be done by citing your own EIDF project ID as the guest project.</p>
+</div>
 <h3 id="require-bucket-owner-to-be-given-full-control-over-uploaded-files">Require bucket owner to be given full control over uploaded files</h3>
-<p>The above policy is a copy of that for <a href="#grant-read-only-access-to-another-projects-s3-account">Grant read-only access to another project's S3 account</a> updated to add both <code>s3:PutObject</code> and <code>s3:DeleteObject</code> to the <code>Action</code> list. However, it has a problem. in that, by default, when a file is uploaded, it is owned by the account of the uploader, in this example, the guest S3 account, <code>abcuser</code>.</p>
+<p>The above policy is a copy of that for <a href="#grant-read-only-access-to-another-s3-account">Grant read-only access to another S3 account</a> updated to add both <code>s3:PutObject</code> and <code>s3:DeleteObject</code> to the <code>Action</code> list. However, it has a problem. in that, by default, when a file is uploaded, it is owned by the account of the uploader, in this example, the guest S3 account, <code>abcuser</code>.</p>
 <p>A subsequent attempt by the bucket owner to read the uploaded file, which is in their own bucket, would then raise an error:</p>
 <div class="highlight"><pre><span></span><code>An error occurred (403) when calling the HeadObject operation: Forbidden
 </code></pre></div>
@@ -3840,13 +3854,13 @@
                      <span class="n">Key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span>
                      <span class="n">ExtraArgs</span><span class="o">=</span><span class="p">{</span><span class="s1">'ACL'</span><span class="p">:</span> <span class="s1">'bucket-owner-full-control'</span><span class="p">})</span>
 </code></pre></div>
-<p>This requests that the EIDF S3 service apply a 'canned', or pre-defined, access control list (ACL) called <code>bucket-owner-full-control</code> to the object once uploaded. Behind the scenes, when the EIDF S3 service is contacted, the request includes an S3 <code>x-amz-acl</code> parameter with value <code>bucket-owner-full-control</code>.</p>
+<p>This requests that the EIDF S3 Service apply a 'canned', or pre-defined, access control list (ACL) called <code>bucket-owner-full-control</code> to the object once uploaded. Behind the scenes, when the EIDF S3 Service is contacted, the request includes an S3 <code>x-amz-acl</code> parameter with value <code>bucket-owner-full-control</code>.</p>
 <p>The requirement for this argument can be made mandatory by updating the policy to deny any upload request that does not include this argument. Here is the updated policy:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ProjectListGetDelete"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GuestListGetDelete"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"AWS"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -3864,7 +3878,7 @@
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ProjectPut"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GuestPut"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">          </span><span class="nt">"AWS"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -3899,11 +3913,12 @@
 <span class="c1"># Define bucket policy with 'Principal' and 'Resource' values defined</span>
 <span class="c1"># using Python f-strings so that the values of 'guest_project',</span>
 <span class="c1"># 'guest_account' and 'bucket_name' are inserted.</span>
+
 <span class="n">bucket_policy</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"Version"</span><span class="p">:</span> <span class="s2">"2012-10-17"</span><span class="p">,</span>
     <span class="s2">"Statement"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"ProjectListGetDelete"</span><span class="p">,</span>
+            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"GuestListGetDelete"</span><span class="p">,</span>
             <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Allow"</span><span class="p">,</span>
             <span class="s2">"Principal"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"AWS"</span><span class="p">:</span> <span class="p">[</span>
@@ -3921,7 +3936,7 @@
             <span class="p">]</span>
         <span class="p">},</span>
         <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"ProjectPut"</span><span class="p">,</span>
+            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"GuestPut"</span><span class="p">,</span>
             <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Allow"</span><span class="p">,</span>
             <span class="s2">"Principal"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"AWS"</span><span class="p">:</span> <span class="p">[</span>
@@ -3946,143 +3961,9 @@
 </code></pre></div>
 <div class="admonition important">
 <p class="admonition-title">Let guest users know to grant the bucket owner full control over uploaded files</p>
-<p>If using this policy, then you need to let guest S3 account users know that they need to request that the EIDF S3 service apply the 'canned' ACL <code>bucket-owner-full-control</code> to their object once uploaded.</p>
+<p>If using this policy, then you need to let guest S3 account users know that they need to request that the EIDF S3 Service apply the 'canned' ACL <code>bucket-owner-full-control</code> to their object once uploaded.</p>
 <p>If using Python and Boto3 this can be done using an <code>ExtraArgs={'ACL': 'bucket-owner-full-control'}</code> argument to <code>upload_file</code>. Other S3 packages have their own approaches.</p>
 </div>
-<hr />
-<h2 id="create-an-anonymous-s3-download-link-for-a-project-bucket">Create an anonymous S3 download link for a project bucket</h2>
-<p>An S3 policy can be used to create anonymous S3 download links for files within a project bucket. Below is the source code for an example Python script, <code>create_anonymous_download_link.py</code>, that uploads a file into a bucket, creates a key for the file, and applies an S3 policy to configure read-only access to the file within a specific time period and constrains access to clients from a specific range of IP addresses only. The script can be run as follows:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>create_anonymous_download_link.py<span class="w"> </span>&lt;bucket&gt;<span class="w"> </span>&lt;download-id&gt;<span class="w"> </span>&lt;file&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>&lt;valid-from&gt;<span class="w"> </span>&lt;valid-to&gt;<span class="w"> </span>&lt;ips&gt;
-</code></pre></div>
-<p>where:</p>
-<ul>
-<li><code>&lt;file&gt;</code> is uploaded into <code>&lt;bucket&gt;</code> with key <code>downloads/&lt;download-id&gt;/&lt;file-name&gt;</code>. If <code>&lt;download-id&gt;</code> has value <code>auto</code>, then a secure random ID is created, else <code>&lt;download-id&gt;</code> is used as-is.</li>
-<li><code>&lt;valid-from&gt;</code> and <code>&lt;valid-to&gt;</code> are date-times of form <code>&lt;YYYY&gt;-&lt;MM&gt;-&lt;DD&gt;T&lt;HH&gt;:&lt;MM&gt;:&lt;SS&gt;Z</code> where <code>T</code> is the delimiter between date and time and <code>Z</code> denotes 'UTC' time.</li>
-<li><code>&lt;ips&gt;</code> is a comma-delimited list of one or more IP addresses in CIDR notation i.e., of form <code>&lt;ip-address&gt;/&lt;routing-prefix&gt;</code>. Use a <code>&lt;routing-prefix&gt;</code> of <code>32</code> to specify a single IP address (e.g., <code>11.22.33.44/32</code>) or <code>24</code> to specify a range of 256 addresses (e.g., <code>11.22.33.0/24</code>).</li>
-</ul>
-<p>A bucket policy is applied to allow anonymous downloads only of this file with this key. Downloads are only allowed between the <code>&lt;valid-from&gt;</code> and <code>&lt;valid-to&gt;</code> date-times and only from hosts in the list of <code>&lt;ips&gt;</code>.</p>
-<p>For example, running:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>create_anonymous_download_link.py<span class="w"> </span>mybucket<span class="w"> </span>auto<span class="w"> </span>data/edinburgh.csv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="m">2026</span>-11-09T15:30:00Z<span class="w"> </span><span class="m">2026</span>-11-09T16:00:00Z<span class="w"> </span><span class="m">10</span>.24.9.999/32
-</code></pre></div>
-<p>would upload <code>data/edinburgh.csv</code> and assign it a key with a secure random ID, for example, <code>downloads/oImIs5K5AhTRP-lFB31upw/edinburgh.csv</code>. This file would be anonymously readable between 15:30 and 16:00 on 09-11-2026 only from a host with IP address 10.24.9.999. Any attempt to access any other file, to access the file outside of these times, or from another host, would give an error.</p>
-<p>These constraints would be enforced by the following S3 policy, created by the script:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AllowPublicGetObject"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"*"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:GetObject"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::mybucket/downloads/oImIs5K5AhTRP-lFB31upw/edinburgh.csv"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Condition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"DateGreaterThan"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"aws:CurrentTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-10T15:30:00Z"</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"DateLessThan"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"aws:CurrentTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-10T16:00:00Z"</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DenyUnknownIPs"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Deny"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"*"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:GetObject"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::mybucket/downloads/oImIs5K5AhTRP-lFB31upw/edinburgh.csv"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"Condition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"NotIpAddress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">"aws:SourceIp"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">"10.24.9.999/32"</span>
-<span class="w">          </span><span class="p">]</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">]</span>
-<span class="p">}</span>
-</code></pre></div>
-<div class="admonition important">
-<p class="admonition-title">Explicit <code>Deny</code> statements override explicit <code>Allow</code> statements</p>
-<p>In this policy there is both an <code>Allow</code> statement and a <code>Deny</code> statement. Within S3 policies, explicit <code>Deny</code> statements always override explicit <code>Allow</code> statements. So, for this example, even if a request is made to the bucket with the correct key and within the allowed times, if the host IP is not 10.24.9.999, then the request would be denied.</p>
-</div>
-<p>The <code>create_anonymous_download_link.py</code> implementation is as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">boto3</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">botocore.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientError</span>
-
-<span class="c1"># Bucket in project</span>
-<span class="n">bucket_name</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-<span class="c1"># Download ID</span>
-<span class="n">download_id</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-<span class="c1"># Upload file path</span>
-<span class="n">upload_file</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
-<span class="c1"># Downloads valid from time</span>
-<span class="n">valid_from</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
-<span class="c1"># Downloads valid to time</span>
-<span class="n">valid_to</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
-<span class="c1"># IPs</span>
-<span class="n">ips</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
-
-<span class="n">s3client</span> <span class="o">=</span> <span class="n">boto3</span><span class="o">.</span><span class="n">client</span><span class="p">(</span><span class="s1">'s3'</span><span class="p">,</span>
-                        <span class="n">endpoint_url</span><span class="o">=</span><span class="s1">'https://s3.eidf.ac.uk'</span><span class="p">)</span>
-
-<span class="k">if</span> <span class="n">download_id</span> <span class="o">==</span> <span class="s1">'auto'</span><span class="p">:</span>
-    <span class="n">download_id</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
-<span class="n">file_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">upload_file</span><span class="p">)</span>
-<span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"downloads/</span><span class="si">{</span><span class="n">download_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2">"</span>
-
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">s3client</span><span class="o">.</span><span class="n">upload_file</span><span class="p">(</span><span class="n">upload_file</span><span class="p">,</span>
-                         <span class="n">Bucket</span><span class="o">=</span><span class="n">bucket_name</span><span class="p">,</span>
-                         <span class="n">Key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ClientError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
-    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">boto3</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">S3UploadFailedError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
-    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-
-<span class="n">bucket_policy</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"Version"</span><span class="p">:</span> <span class="s2">"2012-10-17"</span><span class="p">,</span>
-    <span class="s2">"Statement"</span><span class="p">:</span> <span class="p">[</span>
-        <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"AllowPublicGetObject"</span><span class="p">,</span>
-            <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Allow"</span><span class="p">,</span>
-            <span class="s2">"Principal"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span>
-            <span class="s2">"Action"</span><span class="p">:</span> <span class="s2">"s3:GetObject"</span><span class="p">,</span>
-            <span class="s2">"Resource"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"arn:aws:s3:::</span><span class="si">{</span><span class="n">bucket_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-            <span class="s2">"Condition"</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">"DateGreaterThan"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"aws:CurrentTime"</span><span class="p">:</span> <span class="n">valid_from</span><span class="p">},</span>
-                <span class="s2">"DateLessThan"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"aws:CurrentTime"</span><span class="p">:</span> <span class="n">valid_to</span><span class="p">}</span>
-            <span class="p">}</span>
-        <span class="p">},</span>
-        <span class="p">{</span>
-            <span class="s2">"Sid"</span><span class="p">:</span> <span class="s2">"DenyUnknownIPs"</span><span class="p">,</span>
-            <span class="s2">"Effect"</span><span class="p">:</span> <span class="s2">"Deny"</span><span class="p">,</span>
-            <span class="s2">"Principal"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span>
-            <span class="s2">"Action"</span><span class="p">:</span> <span class="s2">"s3:GetObject"</span><span class="p">,</span>
-            <span class="s2">"Resource"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"arn:aws:s3:::</span><span class="si">{</span><span class="n">bucket_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-            <span class="s2">"Condition"</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">"NotIpAddress"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"aws:SourceIp"</span><span class="p">:</span> <span class="n">ips</span>
-                <span class="p">}</span>
-            <span class="p">}</span>
-        <span class="p">}</span>
-    <span class="p">]</span>
-<span class="p">}</span>
-
-<span class="n">policy</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">bucket_policy</span><span class="p">)</span>
-<span class="n">response</span> <span class="o">=</span> <span class="n">s3client</span><span class="o">.</span><span class="n">put_bucket_policy</span><span class="p">(</span><span class="n">Bucket</span><span class="o">=</span><span class="n">bucket_name</span><span class="p">,</span>
-                                      <span class="n">Policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-</code></pre></div>
 
 
 

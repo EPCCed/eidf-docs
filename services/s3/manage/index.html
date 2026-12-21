@@ -1836,7 +1836,30 @@
   
   
   <span class="md-ellipsis">
-    Using S3 policies
+    Using policies to share data
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../presigned-urls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using presigned URLs to share data
     
   </span>
   
@@ -1969,6 +1992,30 @@
       Create an S3 account for collaboration
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Create an S3 account for collaboration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collaborating-with-another-project-which-also-has-buckets-hosted-within-the-eidf-s3-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      Collaborating with another project which also has buckets hosted within the EIDF S3 Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collaborating-with-other-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Collaborating with other projects
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -3300,6 +3347,30 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Create an S3 account for collaboration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collaborating-with-another-project-which-also-has-buckets-hosted-within-the-eidf-s3-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      Collaborating with another project which also has buckets hosted within the EIDF S3 Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collaborating-with-other-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Collaborating with other projects
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -3434,12 +3505,21 @@
 <p>It may take a little while for the account to become available.</p>
 <p>Refresh the project page to update the list of accounts.</p>
 <h3 id="create-an-s3-account-for-collaboration">Create an S3 account for collaboration</h3>
-<p>It is possible to create an S3 account that has the maximum number of buckets set to zero, and with a minimum storage quota of 1B. While this account cannot be used to create buckets or upload files into your own project's buckets, it can be useful when collaborating with another project which also has buckets hosted within the EIDF S3 Service.</p>
-<p>Given only your project name and the account name, your collaborator can apply an S3 policy to one of their buckets to grant this account access to their bucket, for example to read files from or write files to their bucket. For example, see <a href="../policies/#grant-read-only-access-to-another-projects-s3-account">Grant read-only access to another project's S3 account</a>.</p>
-<p>Your project members can then interact with the collaborator's bucket using the access key for this account.</p>
-<p>To revoke your access, the collaborator changes or reverts their bucket's policy.</p>
+<p>It is possible to create an S3 account that has the maximum number of buckets set to zero, and with a maximum storage quota of 1 byte. While this account cannot be used to create buckets and has a minimal storage quota, it can be useful for collaboration. Specifically, it can be used to allow for collaborators to both download files from and upload files into your buckets.</p>
+<div class="admonition info">
+<p class="admonition-title">S3 accounts and quotas</p>
+<p>Though the S3 account described above only has a quota of 1 byte, this does not prevent the account for being used to upload files greater than 1 byte. It is the quota of the bucket owner, plus any additional constraints, that determines the size of files that can be uploaded.</p>
+</div>
+<h4 id="collaborating-with-another-project-which-also-has-buckets-hosted-within-the-eidf-s3-service">Collaborating with another project which also has buckets hosted within the EIDF S3 Service</h4>
+<p>Given only your project name and an S3 account of the nature described above, your collaborator can apply an S3 policy to one of their buckets to grant your account access to their bucket, for example to read files from or write files to their bucket. For more information, see <a href="../policies/">Using policies to share data</a>.</p>
+<p>Your project members can then interact with your collaborator's bucket using the access key for your project's account.</p>
+<p>To revoke your access, your collaborator can change or revert their bucket's policy.</p>
 <p>Granting access in this way makes collaboration easier for your collaborator, as they don't need to worry about creating accounts, access keys and secrets for use by your project.</p>
 <p>Use of such an account also allows for you to keep a separation between accounts you use to access your own project's buckets and accounts you use to access those of your collaborator. It also allows for your project members to be given access to your collaborator's buckets, but not your own, if required.</p>
+<h4 id="collaborating-with-other-projects">Collaborating with other projects</h4>
+<p>S3 presigned URLs are temporary URLs which allow you to grant access to specific file(s) within a bucket to your collaborators, without making your bucket public, and without your collaborators needing EIDF S3 accounts, access keys or secrets.</p>
+<p>Presigned URLs include an S3 account access key. By using a dedicated S3 account you can share the access key for this account, secure in the knowledge that the account has minimal access to your bucket, its complementary secret is never shared, and with further controls being enforced by a complementary policy.</p>
+<p>For more information, see <a href="../presigned-urls/">Using presigned URLs to share data</a>, specifically <a href="../presigned-urls/#create-an-s3-account-for-presigned-urls">Create an S3 account for presigned URLs</a>.</p>
 <h2 id="delete-an-s3-account">Delete an S3 account</h2>
 <p>To delete an S3 account, within the EPCC <a href="https://safe.epcc.ed.ac.uk">SAFE</a>:</p>
 <ol>

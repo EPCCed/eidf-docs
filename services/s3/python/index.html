@@ -2037,7 +2037,30 @@
   
   
   <span class="md-ellipsis">
-    Using S3 policies
+    Using policies to share data
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../presigned-urls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using presigned URLs to share data
     
   </span>
   
@@ -3686,7 +3709,7 @@ python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </
                      <span class="n">Bucket</span><span class="o">=</span><span class="s1">'mybucket'</span><span class="p">,</span>
                      <span class="n">Key</span><span class="o">=</span><span class="s1">'scotland/lothian/'</span><span class="p">)</span>
 </code></pre></div>
-<p>will upload the file and give it the key <code>scotland/lothian/</code>. This is different from how the AWS CLI behaves, where uploading the file with a key <code>scotland/lothian/</code> will upload the file and give it the key <code>scotland/lothian/edinburgh.csv</code>'. AWS CLI adds <code>edinburgh.csv</code> to the path before contacting the S3 service. Boto3 does not.</p>
+<p>will upload the file and give it the key <code>scotland/lothian/</code>. This is different from how the AWS CLI behaves, where uploading the file with a key <code>scotland/lothian/</code> will upload the file and give it the key <code>scotland/lothian/edinburgh.csv</code>'. AWS CLI adds <code>edinburgh.csv</code> to the path before contacting the EIDF S3 Service. Boto3 does not.</p>
 <p>However, both Boto3 and the AWS CLI allow for files whose keys have trailing slashes to be downloaded.</p>
 </div>
 <hr />
