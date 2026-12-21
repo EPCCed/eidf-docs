@@ -86,7 +86,7 @@ Refresh the project page to update the list of accounts.
 
 ### Create an S3 account for collaboration
 
-It is possible to create an S3 account that has the maximum number of buckets set to zero, and with a maximum storage quota of 1 byte. While this account cannot be used to create buckets and has a mimumal storagr quota, it can be useful for collaboration. Specifically, it can be used to allow for collaborators to both download files from and upload files into your buckets.
+It is possible to create an S3 account that has the maximum number of buckets set to zero, and with a maximum storage quota of 1 byte. While this account cannot be used to create buckets and has a minimal storage quota, it can be useful for collaboration. Specifically, it can be used to allow for collaborators to both download files from and upload files into your buckets.
 
 !!! Info "S3 accounts and quotas"
 
