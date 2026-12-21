@@ -1,4 +1,4 @@
-U# Overview
+# Overview
 
 The EIDF S3 Service is an object store, provisioned using the [Ceph](https://ceph.io) storage platform, that implements a subset of Amazon [Simple Storage Service (S3)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) service interfaces.
 
