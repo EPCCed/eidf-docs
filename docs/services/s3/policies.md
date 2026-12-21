@@ -601,7 +601,7 @@ These constraints would be enforced by the following S3 policy, created by the s
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "AllowPublicGetObject",
+      "Sid": "AllowPublicGet",
       "Effect": "Allow",
       "Principal": "*",
       "Action": "s3:GetObject",
@@ -685,7 +685,7 @@ bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "AllowPublicGetObject",
+            "Sid": "AllowPublicGet",
             "Effect": "Allow",
             "Principal": "*",
             "Action": "s3:GetObject",
