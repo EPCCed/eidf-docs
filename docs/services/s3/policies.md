@@ -453,7 +453,7 @@ The requirement for this argument can be made mandatory by updating the policy t
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ProjectListGetDelete",
+      "Sid": "GuestListGetDelete",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -471,7 +471,7 @@ The requirement for this argument can be made mandatory by updating the policy t
       ]
     },
     {
-      "Sid": "ProjectPut",
+      "Sid": "GuestPut",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -513,11 +513,12 @@ guest_account = 'abcuser'
 # Define bucket policy with 'Principal' and 'Resource' values defined
 # using Python f-strings so that the values of 'guest_project',
 # 'guest_account' and 'bucket_name' are inserted.
+
 bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "ProjectListGetDelete",
+            "Sid": "GuestListGetDelete",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
@@ -535,7 +536,7 @@ bucket_policy = {
             ]
         },
         {
-            "Sid": "ProjectPut",
+            "Sid": "GuestPut",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
