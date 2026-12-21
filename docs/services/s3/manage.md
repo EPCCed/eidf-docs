@@ -106,7 +106,7 @@ Use of such an account also allows for you to keep a separation between accounts
 
 #### Collaborating with other projects
 
-S3 presigned URLs are temporary URLs which allow you to grant access to specific file(s) within a bucket to your collaborators, without making your bucket public, and without your collaborators needing EIDF S3 accounts, access keys or secrets. Presigned URLs include an S3 account access key. By using a dedicated S3 account you can share the access key for this account, secure in the knowledge that the account has minimal access to your bucket, its complementary secret is never shared, and with further controls being enforced by a complementary policy. For more information, see [Using presigned URLs to share data](presigned-urls.md), specifically [Create an S3 account for presigned URLs](#create-an-s3-account-for-presigned-urls).
+S3 presigned URLs are temporary URLs which allow you to grant access to specific file(s) within a bucket to your collaborators, without making your bucket public, and without your collaborators needing EIDF S3 accounts, access keys or secrets. Presigned URLs include an S3 account access key. By using a dedicated S3 account you can share the access key for this account, secure in the knowledge that the account has minimal access to your bucket, its complementary secret is never shared, and with further controls being enforced by a complementary policy. For more information, see [Using presigned URLs to share data](presigned-urls.md), specifically [Create an S3 account for presigned URLs](presigned-urls.md#create-an-s3-account-for-presigned-urls).
 
 ## Delete an S3 account
 
