@@ -1,4 +1,4 @@
-# Using S3 policies
+# Using policies to share data
 
 S3 policies allow you to control who can use a bucket, or the files within the bucket, what they can do with these, and when. Rich project-specific policies, enforcing fine-grained access control, can be applied to both buckets and files.
 
@@ -17,7 +17,7 @@ Here is a policy document which, when attached to `mybucket`, grants read-write 
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ProjectListGetDelete",
+      "Sid": "GuestListGetDelete",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -35,7 +35,7 @@ Here is a policy document which, when attached to `mybucket`, grants read-write 
       ]
     },
     {
-      "Sid": "ProjectPut",
+      "Sid": "GuestPut",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -97,7 +97,7 @@ S3 policies are defined as documents in [JSON](https://json.org) format. The key
 
 !!! Info "More information on S3 policies"
 
-    The foregoing is a necessarily brief introduction to S3 policies. For more information, see, for example, AWS pages on:
+    The foregoing is a necessarily brief introduction to the rich topic of S3 policies. For more information, see, for example, AWS pages on:
 
     * [Policies and permissions in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html)
     * [IAM JSON policy element reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html)
@@ -226,14 +226,14 @@ Here is a policy document which grants public read-only access to a bucket, `myb
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "PublicListBucket",
+      "Sid": "PublicList",
       "Effect": "Allow",
       "Principal": "*",
       "Action": "s3:ListBucket",
       "Resource": "arn:aws:s3:::mybucket"
     },
     {
-      "Sid": "PublicReadGetObject",
+      "Sid": "PublicGet",
       "Effect": "Allow",
       "Principal": "*",
       "Action": "s3:GetObject",
@@ -254,14 +254,14 @@ This policy is comparable to the policy set by the [EIDF S3 Browser](./s3browser
     "Resource": "arn:aws:s3:::<bucket>/*"
     ```
 
-    In contrast, he policy set by the [EIDF S3 Browser](./s3browser.md) when used to [Make a bucket publicly readable](./s3browser.md#make-a-bucket-publicly-readable) does include the project name:
+    In contrast, the policy set by the [EIDF S3 Browser](./s3browser.md) when used to [Make a bucket publicly readable](./s3browser.md#make-a-bucket-publicly-readable) does include the project name:
 
     ```text
     "Resource": "arn:aws:s3::eidfNNN:<bucket>"
     "Resource": "arn:aws:s3::eidfNNN:<bucket>/*"
     ```
 
-    In this example, citing the project name, `eidfNNN`, in the S3 `Resource` values, is optional. Within the S3 service, the policy is attached to a specific bucket within a project, and the S3 service itself can infer from the bucket name the associated project.
+    In this example, citing the project name, `eidfNNN`, in the S3 `Resource` values, is optional. Within the EIDF S3 Service, the policy is attached to a specific bucket within a project, and the EIDF S3 Service itself can infer from the bucket name the associated project.
 
 Here is the same policy document, defined programmatically in Python:
 
@@ -274,26 +274,28 @@ bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "PublicListBucket",
+            "Sid": "PublicList",
             "Effect": "Allow",
             "Principal": "*",
             "Action": "s3:ListBucket",
             "Resource": f"arn:aws:s3:::{bucket_name}"
         },
         {
-            "Sid": "PublicReadGetObject",
+            "Sid": "PublicGet",
             "Effect": "Allow",
             "Principal": "*",
             "Action": "s3:GetObject",
             "Resource": f"arn:aws:s3:::{bucket_name}/*"
-            }
-        ]
-    }
+        }
+    ]
+}
 ```
+
+The policy document is defined as a Python dictionary which is identical to the JSON policy document except that its values are implemented as Python variables to allow for the policy to be more easily customised.
 
 ---
 
-## Grant read-only access to another project's S3 account
+## Grant read-only access to another S3 account
 
 Here is a policy document which grants read-only access to a bucket, `mybucket`, to an S3 account, `abcuser`, belonging to a project, `eidfABC`. Anyone with an access key and secret associated with the S3 account `abcuser` can read from the bucket.
 
@@ -302,7 +304,7 @@ Here is a policy document which grants read-only access to a bucket, `mybucket`,
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ProjectReadOnlyBucket",
+      "Sid": "GuestListGet",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -336,7 +338,7 @@ bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "ProjectReadOnlyBucket",
+            "Sid": "GuestListGet",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
@@ -356,9 +358,13 @@ bucket_policy = {
 }
 ```
 
+!!! Tip "Grant read-only access to other S3 accounts in your own project"
+
+    Here, we are granting access to the bucket to an S3 account belonging to another project. However, this policy can also be used to grant access to the bucket to another S3 account in your own project. This can be done by citing your own EIDF project ID as the guest project.
+
 ---
 
-## Grant read-write access to another project's S3 account
+## Grant read-write access to another S3 account
 
 Here is a policy document which grants read-write access to a bucket, `mybucket`, to an S3 account, `abcuser`, belonging to a project, `eidfABC`. Anyone with an access key and secret associated with the S3 account `abcuser` can read from or write to the bucket or delete files in it.
 
@@ -367,7 +373,7 @@ Here is a policy document which grants read-write access to a bucket, `mybucket`
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ProjectReadWriteBucket",
+      "Sid": "GuestListGetPutDelete",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -403,7 +409,7 @@ bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "ProjectReadWriteBucket",
+            "Sid": "GuestListGetPutDelete",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
@@ -425,9 +431,13 @@ bucket_policy = {
 }
 ```
 
+!!! Tip "Grant read-write access to other S3 accounts in your own project"
+
+    Here, we are granting access to the bucket to an S3 account belonging to another project. However, this policy can also be used to grant access to the bucket to another S3 account in your own project. This can be done by citing your own EIDF project ID as the guest project.
+
 ### Require bucket owner to be given full control over uploaded files
 
-The above policy is a copy of that for [Grant read-only access to another project's S3 account](#grant-read-only-access-to-another-projects-s3-account) updated to add both `s3:PutObject` and `s3:DeleteObject` to the `Action` list. However, it has a problem. in that, by default, when a file is uploaded, it is owned by the account of the uploader, in this example, the guest S3 account, `abcuser`.
+The above policy is a copy of that for [Grant read-only access to another S3 account](#grant-read-only-access-to-another-s3-account) updated to add both `s3:PutObject` and `s3:DeleteObject` to the `Action` list. However, it has a problem. in that, by default, when a file is uploaded, it is owned by the account of the uploader, in this example, the guest S3 account, `abcuser`.
 
 A subsequent attempt by the bucket owner to read the uploaded file, which is in their own bucket, would then raise an error:
 
@@ -444,7 +454,7 @@ s3client.upload_file(Filename=os.path.join(uploads, data),
                      ExtraArgs={'ACL': 'bucket-owner-full-control'})
 ```
 
-This requests that the EIDF S3 service apply a 'canned', or pre-defined, access control list (ACL) called `bucket-owner-full-control` to the object once uploaded. Behind the scenes, when the EIDF S3 service is contacted, the request includes an S3 `x-amz-acl` parameter with value `bucket-owner-full-control`.
+This requests that the EIDF S3 Service apply a 'canned', or pre-defined, access control list (ACL) called `bucket-owner-full-control` to the object once uploaded. Behind the scenes, when the EIDF S3 Service is contacted, the request includes an S3 `x-amz-acl` parameter with value `bucket-owner-full-control`.
 
 The requirement for this argument can be made mandatory by updating the policy to deny any upload request that does not include this argument. Here is the updated policy:
 
@@ -453,7 +463,7 @@ The requirement for this argument can be made mandatory by updating the policy t
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ProjectListGetDelete",
+      "Sid": "GuestListGetDelete",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -471,7 +481,7 @@ The requirement for this argument can be made mandatory by updating the policy t
       ]
     },
     {
-      "Sid": "ProjectPut",
+      "Sid": "GuestPut",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -513,11 +523,12 @@ guest_account = 'abcuser'
 # Define bucket policy with 'Principal' and 'Resource' values defined
 # using Python f-strings so that the values of 'guest_project',
 # 'guest_account' and 'bucket_name' are inserted.
+
 bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "ProjectListGetDelete",
+            "Sid": "GuestListGetDelete",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
@@ -535,7 +546,7 @@ bucket_policy = {
             ]
         },
         {
-            "Sid": "ProjectPut",
+            "Sid": "GuestPut",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
@@ -561,156 +572,6 @@ bucket_policy = {
 
 !!! Important "Let guest users know to grant the bucket owner full control over uploaded files"
 
-    If using this policy, then you need to let guest S3 account users know that they need to request that the EIDF S3 service apply the 'canned' ACL `bucket-owner-full-control` to their object once uploaded.
+    If using this policy, then you need to let guest S3 account users know that they need to request that the EIDF S3 Service apply the 'canned' ACL `bucket-owner-full-control` to their object once uploaded.
 
     If using Python and Boto3 this can be done using an `ExtraArgs={'ACL': 'bucket-owner-full-control'}` argument to `upload_file`. Other S3 packages have their own approaches.
-
----
-
-## Create an anonymous S3 download link for a project bucket
-
-An S3 policy can be used to create anonymous S3 download links for files within a project bucket. Below is the source code for an example Python script, `create_anonymous_download_link.py`, that uploads a file into a bucket, creates a key for the file, and applies an S3 policy to configure read-only access to the file within a specific time period and constrains access to clients from a specific range of IP addresses only. The script can be run as follows:
-
-```bash
-python create_anonymous_download_link.py <bucket> <download-id> <file> \
-    <valid-from> <valid-to> <ips>
-```
-
-where:
-
-* `<file>` is uploaded into `<bucket>` with key `downloads/<download-id>/<file-name>`. If `<download-id>` has value `auto`, then a secure random ID is created, else `<download-id>` is used as-is.
-* `<valid-from>` and `<valid-to>` are date-times of form `<YYYY>-<MM>-<DD>T<HH>:<MM>:<SS>Z` where `T` is the delimiter between date and time and `Z` denotes 'UTC' time.
-* `<ips>` is a comma-delimited list of one or more IP addresses in CIDR notation i.e., of form `<ip-address>/<routing-prefix>`. Use a `<routing-prefix>` of `32` to specify a single IP address (e.g., `11.22.33.44/32`) or `24` to specify a range of 256 addresses (e.g., `11.22.33.0/24`).
-
-A bucket policy is applied to allow anonymous downloads only of this file with this key. Downloads are only allowed between the `<valid-from>` and `<valid-to>` date-times and only from hosts in the list of `<ips>`.
-
-For example, running:
-
-```bash
-python create_anonymous_download_link.py mybucket auto data/edinburgh.csv \
-    2026-11-09T15:30:00Z 2026-11-09T16:00:00Z 10.24.9.999/32
-```
-
-would upload `data/edinburgh.csv` and assign it a key with a secure random ID, for example, `downloads/oImIs5K5AhTRP-lFB31upw/edinburgh.csv`. This file would be anonymously readable between 15:30 and 16:00 on 09-11-2026 only from a host with IP address 10.24.9.999. Any attempt to access any other file, to access the file outside of these times, or from another host, would give an error.
-
-These constraints would be enforced by the following S3 policy, created by the script:
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowPublicGetObject",
-      "Effect": "Allow",
-      "Principal": "*",
-      "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::mybucket/downloads/oImIs5K5AhTRP-lFB31upw/edinburgh.csv",
-      "Condition": {
-        "DateGreaterThan": {
-          "aws:CurrentTime": "2026-11-10T15:30:00Z"
-        },
-        "DateLessThan": {
-          "aws:CurrentTime": "2026-11-10T16:00:00Z"
-        }
-      }
-    },
-    {
-      "Sid": "DenyUnknownIPs",
-      "Effect": "Deny",
-      "Principal": "*",
-      "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::mybucket/downloads/oImIs5K5AhTRP-lFB31upw/edinburgh.csv",
-      "Condition": {
-        "NotIpAddress": {
-          "aws:SourceIp": [
-            "10.24.9.999/32"
-          ]
-        }
-      }
-    }
-  ]
-}
-```
-
-!!! Important "Explicit `Deny` statements override explicit `Allow` statements"
-
-    In this policy there is both an `Allow` statement and a `Deny` statement. Within S3 policies, explicit `Deny` statements always override explicit `Allow` statements. So, for this example, even if a request is made to the bucket with the correct key and within the allowed times, if the host IP is not 10.24.9.999, then the request would be denied.
-
-The `create_anonymous_download_link.py` implementation is as follows:
-
-```python
-#!/usr/bin/env python
-
-import json
-import os.path
-import secrets
-import sys
-import boto3
-from botocore.exceptions import ClientError
-
-# Bucket in project
-bucket_name = sys.argv[1]
-# Download ID
-download_id = sys.argv[2]
-# Upload file path
-upload_file = sys.argv[3]
-# Downloads valid from time
-valid_from = sys.argv[4]
-# Downloads valid to time
-valid_to = sys.argv[5]
-# IPs
-ips = sys.argv[6].split(",")
-
-s3client = boto3.client('s3',
-                        endpoint_url='https://s3.eidf.ac.uk')
-
-if download_id == 'auto':
-    download_id = secrets.token_urlsafe(16)
-file_name = os.path.basename(upload_file)
-key = f"downloads/{download_id}/{file_name}"
-
-try:
-    s3client.upload_file(upload_file,
-                         Bucket=bucket_name,
-                         Key=key)
-except ClientError as e:
-    print(str(e))
-    sys.exit(1)
-except boto3.exceptions.S3UploadFailedError as e:
-    print(str(e))
-    sys.exit(1)
-
-bucket_policy = {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "AllowPublicGetObject",
-            "Effect": "Allow",
-            "Principal": "*",
-            "Action": "s3:GetObject",
-            "Resource": f"arn:aws:s3:::{bucket_name}/{key}",
-            "Condition": {
-                "DateGreaterThan": {"aws:CurrentTime": valid_from},
-                "DateLessThan": {"aws:CurrentTime": valid_to}
-            }
-        },
-        {
-            "Sid": "DenyUnknownIPs",
-            "Effect": "Deny",
-            "Principal": "*",
-            "Action": "s3:GetObject",
-            "Resource": f"arn:aws:s3:::{bucket_name}/{key}",
-            "Condition": {
-                "NotIpAddress": {
-                    "aws:SourceIp": ips
-                }
-            }
-        }
-    ]
-}
-
-policy = json.dumps(bucket_policy)
-response = s3client.put_bucket_policy(Bucket=bucket_name,
-                                      Policy=policy)
-print(key)
-```

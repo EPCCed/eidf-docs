@@ -846,7 +846,7 @@ Now, use the [EIDF S3 Browser](https://portal.eidf.ac.uk/project/s3browser/) to 
 
 !!! Info "Making the bucket publicly readable"
 
-    Here, the EIDF S3 Browser is used to make a bucket publicly readable. The page on [Using S3 policies](./policies.md) describes how to make a bucket public using both the AWS CLI and Python.
+    Here, the EIDF S3 Browser is used to make a bucket publicly readable. The page on [Using policies to share data](./policies.md) describes how to make a bucket public using both the AWS CLI and Python.
 
 !!! Warning "Publicly readable buckets are anonymously readable by anyone"
 
