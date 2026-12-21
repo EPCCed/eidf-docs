@@ -254,7 +254,7 @@ This policy is comparable to the policy set by the [EIDF S3 Browser](./s3browser
     "Resource": "arn:aws:s3:::<bucket>/*"
     ```
 
-    In contrast, he policy set by the [EIDF S3 Browser](./s3browser.md) when used to [Make a bucket publicly readable](./s3browser.md#make-a-bucket-publicly-readable) does include the project name:
+    In contrast, the policy set by the [EIDF S3 Browser](./s3browser.md) when used to [Make a bucket publicly readable](./s3browser.md#make-a-bucket-publicly-readable) does include the project name:
 
     ```text
     "Resource": "arn:aws:s3::eidfNNN:<bucket>"
