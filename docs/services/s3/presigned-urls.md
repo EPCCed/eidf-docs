@@ -533,7 +533,7 @@ If the  `x-amz-acl: bucket-owner-full-control` header is not provided, then any 
 
 ### Create a presigned multi-file upload URL using Python
 
-Boto3's [generate_presigned_post](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html) can also be used to create presigned URLs for file uploads. This function allows for richer constraints on the file uploads, for example, mandating mimumum and maximum file sizes or content types. It can also be used to provide reusable URLs that can be used to upload multiple files into a bucket. Rather than a URL that can be used with HTTP PUT, thius function returns a URL to be used with HTTP POST and the expected form fields for the HTTP POST.
+Boto3's [generate_presigned_post](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html) can also be used to create presigned URLs for file uploads. This function allows for richer constraints on the file uploads, for example, mandating minimum and maximum file sizes or content types. It can also be used to provide reusable URLs that can be used to upload multiple files into a bucket. Rather than a URL that can be used with HTTP PUT, this function returns a URL to be used with HTTP POST and the expected form fields for the HTTP POST.
 
 Below is the source code for an example Python script, `create_presigned_multi_file_upload_url.py` that creates a presigned upload link for uploading multiple files into a bucket and which enforces a maximum file size.
 
