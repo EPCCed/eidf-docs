@@ -417,7 +417,7 @@ bucket_policy = {
 
 !!! Note "Grant S3 account for presigned URLs read and write access"
 
-    If you want to grant the S3 account for presigned URLs both read and write acess, then you need to apply a combined policy including both the policy statements above and those of [Grant S3 account for presigned URLs read-only access](#grant-s3-account-for-presigned-urls-read-only-access) described earlier.
+    If you want to grant the S3 account for presigned URLs both read and write access, then you need to apply a combined policy including both the policy statements above and those of [Grant S3 account for presigned URLs read-only access](#grant-s3-account-for-presigned-urls-read-only-access) described earlier.
 
 !!! Info "Why does the policy not require that the bucket owner be granted full control over uploaded files?"
 
