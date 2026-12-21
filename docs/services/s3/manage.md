@@ -86,22 +86,27 @@ Refresh the project page to update the list of accounts.
 
 ### Create an S3 account for collaboration
 
-It is possible to create an S3 account that has the maximum number of buckets set to zero, and with a maximum storage quota of 1 byte. While this account cannot be used to create buckets or upload files into your own project's buckets, it can be useful when collaborating with another project which also has buckets hosted within the EIDF S3 Service.
+It is possible to create an S3 account that has the maximum number of buckets set to zero, and with a maximum storage quota of 1 byte. While this account cannot be used to create buckets and has a mimumal storagr quota, it can be useful for collaboration. Specifically, it can be used to allow for collaborators to both download files from and upload files into your buckets.
 
-Given only your project name and the account name, your collaborator can apply an S3 policy to one of their buckets to grant this account access to their bucket, for example to read files from or write files to their bucket. For example, see [Grant read-only access to another S3 account](./policies.md#grant-read-only-access-to-another-s3-account).
+!!! Info "S3 accounts and quotas"
 
-Your project members can then interact with the collaborator's bucket using the access key for this account.
+    Though the S3 account described above only has a quota of 1 byte, this does not prevent the account for being used to upload files greater than 1 byte. It is the quota of the bucket owner, plus any additional constraints, that determines the size of files that can be uploaded.
 
-To revoke your access, the collaborator changes or reverts their bucket's policy.
+#### Collaborating with another project which also has buckets hosted within the EIDF S3 Service
+
+Given only your project name and an S3 account of the nature described above, your collaborator can apply an S3 policy to one of their buckets to grant your account access to their bucket, for example to read files from or write files to their bucket. For more information, see [Using policies to share data](policies.md).
+
+Your project members can then interact with your collaborator's bucket using the access key for your p=rojects account.
+
+To revoke your access, your collaborator can change or revert their bucket's policy.
 
 Granting access in this way makes collaboration easier for your collaborator, as they don't need to worry about creating accounts, access keys and secrets for use by your project.
 
 Use of such an account also allows for you to keep a separation between accounts you use to access your own project's buckets and accounts you use to access those of your collaborator. It also allows for your project members to be given access to your collaborator's buckets, but not your own, if required.
 
+#### Collaborating with other projects
 
-!!! Info "S3 accounts and quotas"
-
-    Though the S3 account suggested above only has a quota of 1 byte, this does not prevent the account for being used to upload files greater than 1 byte. It is the quota of the bucket owner, plus any additional constraints, that determines the size of files that can be uploaded.
+S3 presigned URLs are temporary URLs which allow you to grant access to specific file(s) within a bucket to your collaborators, without making your bucket public, and without your collaborators needing EIDF S3 accounts, access keys or secrets. Presigned URLs include an S3 account access key. By using a dedicated S3 account you can share the access key for this account, secure in the knowledge that the account has minimal access to your bucket, its complementary secret is never shared, and with further controls being enforced by a complementary policy. For more information, see [Using presigned URLs to share data](presigned-urls.md), specifically [Create an S3 account for presigned URLs](#create-an-s3-account-for-presigned-urls).
 
 ## Delete an S3 account
 
