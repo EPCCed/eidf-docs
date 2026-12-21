@@ -291,6 +291,8 @@ bucket_policy = {
 }
 ```
 
+The policy document is defined as a Python dictionary which is identical to the JSON policy document except that its values are implemented as Python variables to allow for the policy to be more easily customised.
+
 ---
 
 ## Grant read-only access to another project's S3 account
