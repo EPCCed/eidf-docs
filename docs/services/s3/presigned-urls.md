@@ -31,7 +31,7 @@ Assuming you have a bucket that you want to create presigned URLs for, to allow 
 
 ---
 
-## Create presigned URLs to download files from a bucket
+## Create a presigned URL to download a file from a bucket
 
 ### Grant S3 account for presigned URLs read-only access
 
@@ -207,7 +207,6 @@ Any attempt to use the URL after the expiry results in an 'HTTP/1.1 403 Forbidde
 </Error>
 ```
 
-
 !!! Warning "Expiry times must be no greater than 604800 seconds (7 days)"
 
     Any expiry time can be set. However, if you set an expiry time greater than 604800 seconds (7 days), then anyone using the URL will get an 'HTTP/1.1 403 Forbidden' error with response: 
@@ -231,12 +230,6 @@ Any attempt to use the URL after the expiry results in an 'HTTP/1.1 403 Forbidde
     * Delete, move, or rename the file.
     * Update the bucket policy to either deny access to the S3 account, or the file cited in the presigned URL.
     * Rotate the access key for the S3 account which you used to create the presigned URL.
-
-!!! Tip "Download URLs for multiple files"
-
-    AWS CLI cannot be used to create a presigned URL to download multiple files from a project bucket.
-
-    You can either create a presigned download URL for each file or bundle the files up into a 'tar' file or 'zip' file, then create a presigned download URL for the bundle.
 
 ### Create a presigned download URL using Python
 
@@ -348,13 +341,17 @@ Queen Margaret University,EH21 6UU
 
     With virtual-hosted style addressing, Boto3 will create presigned URLs of form `https://<bucket>.s3.eidf.ac.uk/`. However Ceph S3, by default, uses path-style addressing i.e., `https://s3.eidf.ac.uk/<bucket>/`. This requires that Boto3 be configured with `s3={'addressing_style': 'path'}` when creating presigned URLs for the EIDF S3 Service.
 
-!!! Tip "Download URLs for multiple files"
+---
 
-   Boto3 `generate_presigned_url` cannot be used to create a presigned URL to download multiple files from a project bucket. You can either create a presigned download URL for each file or bundle the files up into a 'tar' file or 'zip' file, then create a presigned download URL for the bundle.
+## Create a presigned URL to download multiple files from a bucket
+
+Neither AWS CLI nor Boto3 can be used to create a presigned URL to download multiple files from a project bucket.
+
+You can either create a presigned download URL for each file or bundle the files up into a 'tar' file or 'zip' file, then create a presigned download URL for the bundle.
 
 ---
 
-## Create presigned URLs to upload files to a bucket
+## Create a presigned URL to upload a file to a bucket
 
 ### Grant S3 account for presigned URLs write-only access
 
@@ -425,7 +422,6 @@ bucket_policy = {
 !!! Info "Why does the policy not require that the bucket owner be granted full control over uploaded files?"
 
     This can be enforced when the presigned URLs are created as is shown below.
-
 
 !!! Tip "Constrain uploads from specific IP addresses"
 
@@ -571,7 +567,7 @@ If the  `x-amz-acl: bucket-owner-full-control` header is not provided, then any 
 </Error>
 ```
 
-### Create a presigned multi-file upload URL using Python
+## Create a presigned URL to upload multiple files to a bucket using Python
 
 Boto3's [generate_presigned_post](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html) can also be used to create presigned URLs for file uploads. This function allows for richer constraints on the file uploads, for example, mandating minimum and maximum file sizes or content types. It can also be used to provide reusable URLs that can be used to upload multiple files into a bucket. Rather than a URL that can be used with HTTP PUT, this function returns a URL to be used with HTTP POST and the expected form fields for the HTTP POST.
 
