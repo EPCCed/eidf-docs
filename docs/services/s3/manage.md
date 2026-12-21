@@ -98,6 +98,11 @@ Granting access in this way makes collaboration easier for your collaborator, as
 
 Use of such an account also allows for you to keep a separation between accounts you use to access your own project's buckets and accounts you use to access those of your collaborator. It also allows for your project members to be given access to your collaborator's buckets, but not your own, if required.
 
+
+!!! Info "S3 accounts and quotas"
+
+    Though the S3 account suggested above only has a quota of 1 byte, this does not prevent uploads of files greater than 1 byte. It is the quota of the bucket owner, plus any additional constraints, that determines the size of files that can be uploaded.
+
 ## Delete an S3 account
 
 To delete an S3 account, within the EPCC [SAFE](https://safe.epcc.ed.ac.uk):
