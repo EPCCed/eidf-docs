@@ -304,7 +304,7 @@ Here is a policy document which grants read-only access to a bucket, `mybucket`,
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "GuestListRead",
+      "Sid": "GuestListGet",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -338,7 +338,7 @@ bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "GuestListRead",
+            "Sid": "GuestListGet",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
