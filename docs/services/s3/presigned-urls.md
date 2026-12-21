@@ -6,12 +6,6 @@ Presigned URLs can be used to allow collaborators to either download files from 
 
 Presigned URLs offer greater security than policies for allowing non-EIDF collaborators access to your bucket in that they grant access to the recipient of the URL only. Presigned URLs can be coupled with a policy that can further constrain access to hosts with specific IP addresses only.
 
-!!! Note "Why not use a policy that allows anonymous public uploads?"
-
-    [Create an anonymous S3 download link for a project bucket](policies.md#create-an-anonymous-s3-download-link-for-a-project-bucket) shows an example of a policy that allows anonymous downloads only within a specific time period from only from hosts which have specific IPs addresses. Why not use a complementary policy that allows anonymous public uploads?
-
-    While such a policy can be defined, it would be insecure. Anyone who knows the bucket URL and expected key could upload anything. While constraining uploads to a specific time period and set of IP addresses does offer some degree of security, it does not prevent anyone with access to those hosts from uploading a malicious file or one that is very large.
-
 !!! Info "More information on S3 presigned URLs"
 
     This page is a necessarily brief introduction to the rich topic of S3 presigned URLs For more information, see, for example, AWS pages on:
