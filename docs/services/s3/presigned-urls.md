@@ -103,10 +103,32 @@ bucket_policy = {
 
 For more information on S3 policies and applying them to buckets, see [Using policies to share data](./policies.md).
 
-
 !!! Tip "Constrain downloads to a single file"
 
     To apply a policy to constrain to downloads to a single file, specify the complete key for the file as the prefix, for example, `downloads/edinburgh.csv`.
+
+!!! Tip "Constrain downloads to specific IP addresses"
+
+    A policy statement can be added to constrain the use of a presigned URL to a specific IP address or range of IP addresses. For example, the following constrains use of a presigned URL for bucket `mybucket` and prefix `downloads/*` to a host with IP address `10.24.9.999` only:
+
+    ```json
+    {
+        "Sid": "DenyUnknownIPs",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::mybucket/downloads/*",
+        "Condition": {
+            "NotIpAddress": {
+                "aws:SourceIp": [
+                    "10.24.9.999/32"
+                ]
+            }
+        }
+    }
+    ```
+
+    `SourceIp` can be a comma-delimited list of one or more IP addresses in CIDR notation i.e., of form `<ip-address>/<routing-prefix>`. Use a `<routing-prefix>` of 32 to specify a single IP address (e.g., `11.22.33.44/32`) or 24 to specify a range of 256 addresses (e.g., `11.22.33.0/24)`.
 
 ### Create a presigned download URL using AWS CLI
 
@@ -409,6 +431,30 @@ bucket_policy = {
 !!! Info "Why does the policy not require that the bucket owner be granted full control over uploaded files?"
 
     This can be enforced when the presigned URLs are created as is shown below.
+
+
+!!! Tip "Constrain uploads from specific IP addresses"
+
+    A policy statement can be added to constrain the use of a presigned URL to a specific IP address or range of IP addresses. For example, the following constrains use of a presigned URL for bucket `mybucket` and prefix `uploads/*` to a host with IP address `10.24.9.999` only:
+
+    ```json
+    {
+        "Sid": "DenyUnknownIPs",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:PutObject",
+        "Resource": "arn:aws:s3:::mybucket/uploads/*",
+        "Condition": {
+            "NotIpAddress": {
+                "aws:SourceIp": [
+                    "10.24.9.999/32"
+                ]
+            }
+        }
+    }
+    ```
+
+    `SourceIp` can be a comma-delimited list of one or more IP addresses in CIDR notation i.e., of form `<ip-address>/<routing-prefix>`. Use a `<routing-prefix>` of 32 to specify a single IP address (e.g., `11.22.33.44/32`) or 24 to specify a range of 256 addresses (e.g., `11.22.33.0/24)`.
 
 ### Create a presigned upload URL using AWS CLI
 
@@ -740,7 +786,7 @@ curl -i -X POST https://s3.eidf.ac.uk/eidfNNN:mybucket \
     {
         "expiration": "2026-12-17T16:25:32Z",
         "conditions": [
-	    ["content-length-range", 1, 1024],
+            ["content-length-range", 1, 1024],
             {"acl": "bucket-owner-full-control"}, {"bucket": "mybucket"},
             ["starts-with", "$key", "uploads/"],
             {"x-amz-algorithm": "AWS4-HMAC-SHA256"},
