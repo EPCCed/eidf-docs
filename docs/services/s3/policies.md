@@ -1,4 +1,4 @@
-# Using S3 policies to share data
+# Using policies to share data
 
 S3 policies allow you to control who can use a bucket, or the files within the bucket, what they can do with these, and when. Rich project-specific policies, enforcing fine-grained access control, can be applied to both buckets and files.
 

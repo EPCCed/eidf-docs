@@ -93,7 +93,7 @@ nav:
       - "Overview": services/s3/index.md
       - "Getting started": services/s3/getting-started.md
       - "Using the EIDF S3 Service via Python": services/s3/python.md
-      - "Using S3 policies to share data": services/s3/policies.md
+      - "Using policies to share data": services/s3/policies.md
       - "Using the EIDF S3 Browser": services/s3/s3browser.md
       - "Managing a project's S3 object store allocation": services/s3/manage.md
     - "EIDF Data Publishing":
