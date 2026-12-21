@@ -96,7 +96,7 @@ It is possible to create an S3 account that has the maximum number of buckets se
 
 Given only your project name and an S3 account of the nature described above, your collaborator can apply an S3 policy to one of their buckets to grant your account access to their bucket, for example to read files from or write files to their bucket. For more information, see [Using policies to share data](policies.md).
 
-Your project members can then interact with your collaborator's bucket using the access key for your p=rojects account.
+Your project members can then interact with your collaborator's bucket using the access key for your project's account.
 
 To revoke your access, your collaborator can change or revert their bucket's policy.
 
