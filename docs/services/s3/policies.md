@@ -97,7 +97,7 @@ S3 policies are defined as documents in [JSON](https://json.org) format. The key
 
 !!! Info "More information on S3 policies"
 
-    The foregoing is a necessarily brief introduction to S3 policies. For more information, see, for example, AWS pages on:
+    The foregoing is a necessarily brief introduction to the rich topic of S3 policies. For more information, see, for example, AWS pages on:
 
     * [Policies and permissions in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html)
     * [IAM JSON policy element reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html)
