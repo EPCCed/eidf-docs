@@ -17,7 +17,7 @@ Here is a policy document which, when attached to `mybucket`, grants read-write 
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ProjectListGetDelete",
+      "Sid": "GuestListGetDelete",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -35,7 +35,7 @@ Here is a policy document which, when attached to `mybucket`, grants read-write 
       ]
     },
     {
-      "Sid": "ProjectPut",
+      "Sid": "GuestPut",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -295,7 +295,7 @@ The policy document is defined as a Python dictionary which is identical to the 
 
 ---
 
-## Grant read-only access to another project's S3 account
+## Grant read-only access to another S3 account
 
 Here is a policy document which grants read-only access to a bucket, `mybucket`, to an S3 account, `abcuser`, belonging to a project, `eidfABC`. Anyone with an access key and secret associated with the S3 account `abcuser` can read from the bucket.
 
@@ -358,9 +358,13 @@ bucket_policy = {
 }
 ```
 
+!!! Tip "Grant read-only access to other S3 accounts in your own project"
+
+    Here, we are granting access to the bucket to an S3 account belonging to another project. However, this policy can also be used to grant access to the bucket to another S3 account in your own project. This can be done by citing your own EIDF project ID as the guest project.
+
 ---
 
-## Grant read-write access to another project's S3 account
+## Grant read-write access to another S3 account
 
 Here is a policy document which grants read-write access to a bucket, `mybucket`, to an S3 account, `abcuser`, belonging to a project, `eidfABC`. Anyone with an access key and secret associated with the S3 account `abcuser` can read from or write to the bucket or delete files in it.
 
@@ -427,9 +431,13 @@ bucket_policy = {
 }
 ```
 
+!!! Tip "Grant read-write access to other S3 accounts in your own project"
+
+    Here, we are granting access to the bucket to an S3 account belonging to another project. However, this policy can also be used to grant access to the bucket to another S3 account in your own project. This can be done by citing your own EIDF project ID as the guest project.
+
 ### Require bucket owner to be given full control over uploaded files
 
-The above policy is a copy of that for [Grant read-only access to another project's S3 account](#grant-read-only-access-to-another-projects-s3-account) updated to add both `s3:PutObject` and `s3:DeleteObject` to the `Action` list. However, it has a problem. in that, by default, when a file is uploaded, it is owned by the account of the uploader, in this example, the guest S3 account, `abcuser`.
+The above policy is a copy of that for [Grant read-only access to another S3 account](#grant-read-only-access-to-another-s3-account) updated to add both `s3:PutObject` and `s3:DeleteObject` to the `Action` list. However, it has a problem. in that, by default, when a file is uploaded, it is owned by the account of the uploader, in this example, the guest S3 account, `abcuser`.
 
 A subsequent attempt by the bucket owner to read the uploaded file, which is in their own bucket, would then raise an error:
 
