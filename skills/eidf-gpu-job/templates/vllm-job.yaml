@@ -1,0 +1,112 @@
+###############################################################################
+# vLLM Job: serves a Hugging Face model through an OpenAI-compatible API.
+#
+# Copy this file and vllm-service.yaml, replace every <PLACEHOLDER>, then:
+#   kubectl -n <NAMESPACE> create -f vllm.<you>.yaml
+#   kubectl -n <NAMESPACE> create -f vllm-service.<you>.yaml
+#   kubectl -n <NAMESPACE> port-forward svc/vllm-<SERVE_NAME> 8000:8000
+#   curl http://localhost:8000/v1/models
+#   kubectl -n <NAMESPACE> delete job <job-name>      # stop serving
+###############################################################################
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: vllm-<USERNAME_SAFE>-
+  labels:
+    kueue.x-k8s.io/queue-name: <NAMESPACE>-user-queue
+    eidf/user: "<USERNAME>"
+spec:
+  completions: 1
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 1800
+  template:
+    metadata:
+      labels:
+        app: vllm
+        eidf/user: "<USERNAME>"
+        vllm-instance: <SERVE_NAME>    # vllm-service.yaml selects on this
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: <USER_ID>
+        runAsGroup: <GROUP_ID>
+        runAsNonRoot: true
+      # A new csi-cephfs-sc PVC is owned by root with mode 0755, so a non-root
+      # container cannot write to it. This root init container hands the PVC
+      # to your uid/gid once; later runs skip the chown.
+      initContainers:
+        - name: init-pvc-perms
+          image: busybox:1.36
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              if [ "$(stat -c '%u:%g' /pvc)" != "<USER_ID>:<GROUP_ID>" ]; then
+                chown <USER_ID>:<GROUP_ID> /pvc
+                chmod 2775 /pvc
+              fi
+          # Init containers need requests and limits too. Without them the
+          # namespace quota rejects the pod: kueue admits the Job but no pod
+          # ever appears (a FailedCreate event on the Job is the only sign).
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits:   { cpu: 100m, memory: 64Mi }
+          volumeMounts:
+            - { name: pvc, mountPath: /pvc }
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:<VLLM_VERSION>   # pin a release, e.g. v0.11.0
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: HOME
+              value: "/tmp"
+            - name: MODEL
+              value: "<MODEL>"             # e.g. Qwen/Qwen2.5-7B-Instruct
+            - name: HF_HOME                # weights are downloaded once, then reused
+              value: "/pvc/hf"
+            - name: XDG_CACHE_HOME
+              value: "/pvc/cache"
+          # Gated models need HF_TOKEN: see the skill's secrets step.
+          # <SECRET_ENV_HOOK>
+          command: ["/bin/bash", "-c"]
+          # --tensor-parallel-size must equal the nvidia.com/gpu count below.
+          args:
+            - |
+              exec vllm serve "$MODEL" \
+                --host 0.0.0.0 --port 8000 \
+                --tensor-parallel-size 1 \
+                --gpu-memory-utilization 0.90 \
+                --max-model-len 8192
+          ports:
+            - { containerPort: 8000, name: http }
+          readinessProbe:                  # Ready once the model has loaded
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 60
+          resources:
+            requests:
+              cpu: 8
+              memory: 64Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: 8
+              memory: 64Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - { name: dshm, mountPath: /dev/shm }
+            - { name: pvc,  mountPath: /pvc }
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Gi
+        - name: pvc
+          persistentVolumeClaim:
+            claimName: <PVC_NAME>
+      nodeSelector:
+        nvidia.com/gpu.product: <GPU_PRODUCT>   # e.g. NVIDIA-H100-80GB-HBM3
