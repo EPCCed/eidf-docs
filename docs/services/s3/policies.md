@@ -261,7 +261,7 @@ This policy is comparable to the policy set by the [EIDF S3 Browser](./s3browser
     "Resource": "arn:aws:s3::eidfNNN:<bucket>/*"
     ```
 
-    In this example, citing the project name, `eidfNNN`, in the S3 `Resource` values, is optional. Within the S3 service, the policy is attached to a specific bucket within a project, and the S3 service itself can infer from the bucket name the associated project.
+    In this example, citing the project name, `eidfNNN`, in the S3 `Resource` values, is optional. Within the EIDF S3 Service, the policy is attached to a specific bucket within a project, and the EIDF S3 Service itself can infer from the bucket name the associated project.
 
 Here is the same policy document, defined programmatically in Python:
 
@@ -454,7 +454,7 @@ s3client.upload_file(Filename=os.path.join(uploads, data),
                      ExtraArgs={'ACL': 'bucket-owner-full-control'})
 ```
 
-This requests that the EIDF S3 service apply a 'canned', or pre-defined, access control list (ACL) called `bucket-owner-full-control` to the object once uploaded. Behind the scenes, when the EIDF S3 service is contacted, the request includes an S3 `x-amz-acl` parameter with value `bucket-owner-full-control`.
+This requests that the EIDF S3 Service apply a 'canned', or pre-defined, access control list (ACL) called `bucket-owner-full-control` to the object once uploaded. Behind the scenes, when the EIDF S3 Service is contacted, the request includes an S3 `x-amz-acl` parameter with value `bucket-owner-full-control`.
 
 The requirement for this argument can be made mandatory by updating the policy to deny any upload request that does not include this argument. Here is the updated policy:
 
@@ -572,7 +572,7 @@ bucket_policy = {
 
 !!! Important "Let guest users know to grant the bucket owner full control over uploaded files"
 
-    If using this policy, then you need to let guest S3 account users know that they need to request that the EIDF S3 service apply the 'canned' ACL `bucket-owner-full-control` to their object once uploaded.
+    If using this policy, then you need to let guest S3 account users know that they need to request that the EIDF S3 Service apply the 'canned' ACL `bucket-owner-full-control` to their object once uploaded.
 
     If using Python and Boto3 this can be done using an `ExtraArgs={'ACL': 'bucket-owner-full-control'}` argument to `upload_file`. Other S3 packages have their own approaches.
 
