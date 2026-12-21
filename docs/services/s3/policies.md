@@ -367,7 +367,7 @@ Here is a policy document which grants read-write access to a bucket, `mybucket`
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ProjectReadWriteBucket",
+      "Sid": "GuestListGetPutDelete",
       "Effect": "Allow",
       "Principal": {
           "AWS": [
@@ -403,7 +403,7 @@ bucket_policy = {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "ProjectReadWriteBucket",
+            "Sid": "GuestListGetPutDelete",
             "Effect": "Allow",
             "Principal": {
                 "AWS": [
